@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GREENLAB Sasambo | Etnokimia dan Kimia Hijau</title>
+<meta name="theme-color" content="#1F2A5C">
+<meta name="description" content="Media pembelajaran interaktif kimia hijau dan etnokimia pada konteks pewarnaan tenun Sasambo, dengan simulasi, analisis data, refleksi, dan sumber rujukan.">
+<meta name="application-name" content="GREENLAB Sasambo • Revisi RTM-9">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+:root{--bg:#F5F6F2;--card:#fff;--ink:#17203D;--mut:#5A6278;--ind:#1F2A5C;--gold:#D9A21B;--leaf:#5B7F2B;--red:#B8431F;--line:#DDE1D6;--soft:#EBEFE3;--bt:#fff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1330;--card:#1A2040;--ink:#EEF0F7;--mut:#A8AFC8;--ind:#9FB0FF;--line:#2C3560;--soft:#222B55;--bt:#0F1330}}
+:root[data-theme="dark"]{--bg:#0F1330;--card:#1A2040;--ink:#EEF0F7;--mut:#A8AFC8;--ind:#9FB0FF;--line:#2C3560;--soft:#222B55;--bt:#0F1330}
+html{scroll-padding-top:64px;scroll-behavior:smooth}*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 Figtree,system-ui,sans-serif}
+.skip-link{position:absolute;left:12px;top:-60px;z-index:100;background:var(--card);color:var(--ink);padding:10px 14px;border:2px solid var(--gold);border-radius:8px}.skip-link:focus{top:12px}
+#cv:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.statusline{font-size:.88rem;color:var(--mut);margin-top:8px}
+.caution{padding:12px 14px;border:1px solid #D9A21B;border-left:4px solid #D9A21B;border-radius:10px;background:var(--card);margin:12px 0}
+.ref-list li{margin:.55em 0}
+@media(max-width:520px){.wrap{padding:0 14px}section{padding:38px 0}.row{grid-template-columns:82px 1fr 38px;gap:6px}.hero h1{font-size:clamp(2.45rem,14vw,4rem)}.mo{grid-template-columns:88px 1fr 1fr 54px;gap:5px;font-size:.82rem}}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.12;margin:0 0 .5em}h2{font-size:clamp(1.6rem,4vw,2.3rem)}h3{font-size:1.15rem}
+p{margin:0 0 1em;max-width:66ch}.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+section{padding:54px 0;border-top:1px solid var(--line)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;align-items:center;overflow-x:auto;padding:8px 20px}
+nav a{color:var(--mut);text-decoration:none;padding:6px 11px;border-radius:99px;white-space:nowrap;font-size:.9rem}
+nav a:hover{background:var(--soft);color:var(--ink)}
+.xp{margin-left:8px;display:flex;align-items:center;gap:8px;white-space:nowrap;font-weight:700;font-size:.9rem}
+.xp .bar{width:90px}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--leaf),var(--gold));transition:width .4s}
+.hero{border:0;padding:36px 0 40px;background:#1F2A5C;color:#fff}
+.hero h1{font-size:clamp(2.8rem,10vw,6rem);font-weight:900;letter-spacing:-.02em;margin:0}
+.hero p{color:#CBD2F0}
+#cv{width:100%;height:auto;aspect-ratio:5/1.5;border-radius:12px;display:block;touch-action:none;cursor:crosshair;margin:18px 0 12px;background:#141C45}
+.dyes{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#CBD2F0;font-size:.9rem}
+.dyes button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;padding:0}
+.dyes button[aria-pressed=true]{border-color:#fff}
+button{font:inherit;cursor:pointer;border:1px solid var(--ind);background:var(--ind);color:#fff;border-radius:10px;padding:9px 15px}
+section button:not(.alt):not(.ok){color:var(--bt)}
+button.alt{background:transparent;color:var(--ind)}button.alt[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#17203D}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,.fl:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px}
+.chip{display:inline-block;font-size:.8rem;padding:2px 10px;border-radius:99px;background:var(--soft);color:var(--mut);margin-bottom:8px}
+.fb{margin-top:10px;padding:10px 12px;border-radius:10px;font-size:.93rem;display:none}
+.fb.show{display:block}.fb.good{background:#5B7F2B22;border-left:4px solid var(--leaf)}.fb.bad{background:#B8431F22;border-left:4px solid var(--red)}
+.steps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.step{display:flex;gap:12px;align-items:flex-start;text-align:left;width:100%;background:var(--card);color:var(--ink)!important;border:1px solid var(--line);padding:12px}
+.step b{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:.85rem}
+.step[aria-pressed=true]{border-color:var(--leaf);background:#5B7F2B1F}.step[aria-pressed=true] b{background:var(--leaf);color:#fff}
+.step small{display:block;color:var(--mut)}
+.lab{display:grid;gap:22px;grid-template-columns:1fr 1fr}@media(max-width:720px){.lab{grid-template-columns:1fr}}
+.cloth{height:54px;border-radius:10px;margin-top:12px;transition:background .3s;background-image:repeating-linear-gradient(45deg,#ffffff30 0 4px,transparent 4px 10px)}
+input[type=range]{width:100%;accent-color:var(--leaf)}.row{display:grid;grid-template-columns:100px 1fr 40px;gap:10px;align-items:center;margin:6px 0}
+textarea,select{width:100%;font:inherit;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}textarea{min-height:110px}
+.note{font-size:.88rem;color:var(--mut);border-left:3px solid var(--gold);padding-left:12px;max-width:66ch}
+.leg{display:flex;gap:12px;flex-wrap:wrap;font-size:.88rem;margin-top:6px}.leg span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;background:var(--c)}
+.opts{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.chk{display:flex;gap:10px;align-items:center;padding:6px 0}.chk input{width:20px;height:20px;accent-color:var(--leaf)}
+.score{font-family:Fraunces,serif;font-size:2.6rem;font-weight:900;color:var(--leaf)}
+footer{padding:32px 0;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+.hero .tools button{background:#ffffff1f;border-color:#ffffff55;color:#fff;padding:6px 12px}
+.kpi{margin-left:auto;color:#CBD2F0;font-size:.9rem}.tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+nav a.on{background:var(--soft);color:var(--ink);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:.9rem;min-width:700px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}.tbl{overflow-x:auto}
+input[type=text]{font:inherit;width:100%;padding:6px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.sw2{display:inline-block;width:20px;height:20px;border-radius:5px;border:1px solid var(--line);vertical-align:middle}
+.ind{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.ind span{padding:3px 11px;border-radius:99px;font-size:.85rem;background:var(--soft);color:var(--mut)}.ind span.y{background:#5B7F2B33;color:var(--ink)}
+.sr{position:absolute;left:-9999px}select{margin-top:6px}
+/* 3D */
+.v3{position:relative;width:100%;height:340px;border-radius:14px;background:radial-gradient(circle at 50% 30%,#2A3680,#0F1330 78%);overflow:hidden;touch-action:pan-y;cursor:grab}
+.v3:active{cursor:grabbing}.v3 canvas{display:block;width:100%;height:100%}
+.v3 .hint{position:absolute;left:10px;bottom:8px;font-size:.75rem;color:#CBD2F0;pointer-events:none;background:#0009;padding:2px 10px;border-radius:99px}
+.fl{perspective:900px;height:236px;cursor:pointer;border-radius:14px}
+.fi{position:relative;height:100%;transform-style:preserve-3d;transition:transform .65s}
+.fl.on .fi{transform:rotateY(180deg)}
+.ff,.fk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:14px;padding:16px;border:1px solid var(--line);background:var(--card);overflow:auto;font-size:.92rem}
+.fk{transform:rotateY(180deg);background:var(--soft)}
+.ff h3{margin-bottom:.2em}.ff small,.fk small{color:var(--mut)}
+.dot{display:inline-block;width:46px;height:46px;border-radius:50%;margin-bottom:8px;box-shadow:inset -6px -8px 14px #0004,inset 6px 6px 12px #fff4}
+.tl{transition:transform .15s;will-change:transform}
+.mo{display:grid;grid-template-columns:90px 1fr 1fr 70px;gap:8px;align-items:center;font-size:.9rem;padding:6px 0;border-bottom:1px solid var(--line)}
+.mo .bar{height:8px;margin-top:3px}
+.mo .bar i{transition:none}
+.inf{font-size:.93rem;color:var(--mut);min-height:4.5em}
+@media print{nav,.hero,button,.v3{display:none!important}}
+
+/* Revisi RTM-7: panel operasional, keterlacakan, dan bukti */
+.revision-panel{margin-top:18px;border:1px solid var(--line);border-radius:14px;background:var(--card);padding:18px}
+.revision-panel h3{margin-top:8px}
+.revision-panel table{min-width:640px}
+.tag-sim{display:inline-block;padding:3px 9px;border-radius:99px;background:#fff0c2;color:#624700;font-size:.82rem;font-weight:700}
+.small-input{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:10px 0}
+.small-input label{display:block;font-size:.9rem;color:var(--mut)}
+.small-input input,.small-input select{margin-top:4px}
+
+/* Revisi RTM-9: halaman login + laboratorium visual 3D lingkungan */
+.login-gate{min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:clamp(16px,3vw,36px);background:radial-gradient(circle at 12% 20%,#334a87 0,transparent 34%),radial-gradient(circle at 85% 80%,#245943 0,transparent 30%),linear-gradient(135deg,#0c1530 0%,#17234b 54%,#173f42 100%);color:#17203D;overflow:hidden;position:relative;isolation:isolate}
+.login-gate:before,.login-gate:after{content:"";position:absolute;border-radius:50%;border:1px solid #d6e9df20;pointer-events:none;z-index:-1}
+.login-gate:before{width:70vw;height:70vw;min-width:520px;min-height:520px;left:-34vw;top:-35vw;box-shadow:0 0 0 42px #d6e9df09,0 0 0 92px #d6e9df06}
+.login-gate:after{width:48vw;height:48vw;min-width:360px;min-height:360px;right:-24vw;bottom:-25vw;box-shadow:0 0 0 34px #d6e9df08,0 0 0 72px #d6e9df05}
+.login-gate[hidden],#appShell[hidden]{display:none!important}
+.login-layout{width:min(1400px,100%);display:grid;grid-template-columns:minmax(0,1.08fr) minmax(340px,.82fr);align-items:center;gap:clamp(24px,4vw,64px);position:relative;z-index:1}
+.login-visual-panel{min-width:0;color:#eef4ff;align-self:center}
+.login-visual-kicker{display:inline-flex;align-items:center;gap:9px;border:1px solid #cce5df42;background:#12294788;color:#dcefe8;border-radius:99px;padding:7px 13px;font-size:.76rem;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
+.login-visual-kicker:before{content:"";width:7px;height:7px;border-radius:50%;background:#a5dc75;box-shadow:0 0 12px #a5dc75}
+.login-visual-panel h2{font-family:Fraunces,Georgia,serif;font-size:clamp(2rem,4vw,3.8rem);line-height:1.02;letter-spacing:-.035em;margin:20px 0 14px;color:#fff;max-width:13ch}
+.login-visual-panel .visual-intro{max-width:58ch;color:#c4d4e8;font-size:clamp(.93rem,1.15vw,1.05rem);margin-bottom:17px}
+.login-scene-wrap{position:relative;isolation:isolate;margin:8px 0 13px;border:1px solid #c1e5e333;border-radius:24px;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#213d6c 0,#132347 55%,#0b1830 100%);box-shadow:0 24px 65px #0003;min-height:310px}
+.login-scene{height:clamp(300px,42vh,470px);min-height:300px;position:relative;overflow:hidden;touch-action:pan-y}
+.login-scene canvas{display:block;width:100%;height:100%;outline:none}
+.login-scene .hint{display:none}
+.login-scene.is-live .login-fallback{opacity:0;pointer-events:none}
+.login-fallback{position:absolute;inset:0;display:grid;place-items:center;transition:opacity .4s;color:#e5f4f1;overflow:hidden}
+.fallback-globe{position:absolute;width:clamp(145px,20vw,225px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 28% 24%,#70c6d2 0 3%,transparent 24%),radial-gradient(ellipse at 30% 38%,#75b974 0 9%,transparent 10%),radial-gradient(ellipse at 66% 56%,#65a86c 0 13%,transparent 14%),radial-gradient(ellipse at 44% 75%,#65a86c 0 8%,transparent 9%),linear-gradient(135deg,#327fba,#123760 65%,#0d2545);box-shadow:inset -22px -20px 36px #07182eaa,0 0 0 12px #74d9d833,0 0 38px #59d7dc44;animation:planetFloat 7s ease-in-out infinite}
+.fallback-globe:before,.fallback-globe:after{content:"";position:absolute;inset:12% -6%;border:1px solid #b2efef88;border-radius:50%;transform:rotate(-27deg)}
+.fallback-globe:after{inset:-7% 12%;transform:rotate(38deg)}
+.fallback-factory{position:absolute;right:9%;bottom:19%;width:98px;height:80px;border-radius:5px 5px 0 0;background:linear-gradient(90deg,#53677e,#263b55);clip-path:polygon(0 30%,23% 30%,23% 0,35% 0,35% 30%,56% 30%,56% 8%,68% 8%,68% 30%,100% 30%,100% 100%,0 100%);opacity:.86}
+.fallback-smoke{position:absolute;right:18%;top:21%;width:15px;height:15px;border-radius:50%;background:#acbcc9aa;box-shadow:16px -20px 0 8px #acbcc966,28px -36px 0 13px #acbcc944;animation:smokeFloat 4s ease-in-out infinite}
+.fallback-river{position:absolute;left:-5%;right:-5%;height:45px;bottom:12%;border-radius:50%;background:linear-gradient(90deg,#12a8b0,#2489b5 36%,#a84492 63%,#d58a4a);transform:rotate(-7deg);filter:blur(1px);opacity:.78;box-shadow:0 0 22px #25c2bd33}
+.fallback-leaf{position:absolute;left:12%;bottom:20%;width:32px;height:52px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#c4ed8b,#2f9e69);transform:rotate(-28deg);box-shadow:25px -18px 0 -8px #72c983;animation:leafSway 3.6s ease-in-out infinite}
+.login-scene-label{position:absolute;left:14px;bottom:13px;z-index:2;display:flex;flex-wrap:wrap;gap:7px;pointer-events:none}
+.scene-tag{font-size:.72rem;font-weight:700;letter-spacing:.02em;padding:5px 9px;border:1px solid #d4f0eb35;border-radius:99px;background:#07162dcc;color:#d9efee;backdrop-filter:blur(8px)}
+.scene-tag.warning{color:#ffdbb7;border-color:#f6b67555}.scene-tag.positive{color:#d7f6c6;border-color:#a8df8b55}
+.login-visual-foot{display:flex;align-items:flex-start;gap:12px;margin-top:16px;color:#c4d4e8;font-size:.88rem;max-width:62ch}
+.login-visual-foot .foot-icon{display:grid;place-items:center;flex:none;width:34px;height:34px;border:1px solid #d5f1da44;border-radius:10px;background:#b2e6c412;font-size:1.1rem}
+.login-visual-foot b{display:block;color:#f0f7f4;font-size:.92rem;margin-bottom:2px}
+.login-card{width:100%;max-width:540px;justify-self:end;background:var(--card);color:var(--ink);border:1px solid #ffffff55;border-radius:24px;padding:clamp(22px,3vw,40px);box-shadow:0 24px 70px #0005;backdrop-filter:blur(16px);animation:cardArrive .65s cubic-bezier(.2,.75,.2,1) both}
+.login-mark{display:inline-flex;align-items:center;gap:8px;border-radius:99px;padding:6px 12px;background:var(--soft);color:var(--ind);font-size:.79rem;font-weight:700;margin-bottom:16px}
+.login-card h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.03em;margin:0 0 10px}
+.login-card .lead{color:var(--mut);margin-bottom:22px;font-size:.95rem}
+.login-fields{display:grid;gap:15px;margin-top:20px}
+.login-fields label{display:block;font-size:.93rem;font-weight:700}
+.login-fields input,.login-fields select{display:block;width:100%;margin-top:6px;padding:12px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;transition:border-color .2s,box-shadow .2s,transform .2s}
+.login-fields input:focus,.login-fields select:focus{border-color:var(--leaf);box-shadow:0 0 0 4px #75a95720;outline:none}
+.login-submit{width:100%;margin-top:22px;padding:13px 16px;font-weight:700;background:linear-gradient(100deg,var(--ind),#315a70);color:#fff;border-color:transparent;box-shadow:0 8px 20px #23355b28;transition:transform .2s,box-shadow .2s}
+.login-submit:hover{transform:translateY(-2px);box-shadow:0 12px 24px #23355b40}
+.login-error{min-height:1.4em;color:var(--red);font-size:.9rem;margin-top:10px}
+.login-privacy{font-size:.78rem;line-height:1.5;color:var(--mut);margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.student-chip{display:inline-flex;align-items:center;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.82rem;color:var(--mut);padding:4px 9px;border:1px solid var(--line);border-radius:99px}
+@keyframes planetFloat{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-10px) rotate(3deg)}}
+@keyframes smokeFloat{0%,100%{transform:translate(0,0) scale(.9);opacity:.6}50%{transform:translate(-10px,-13px) scale(1.12);opacity:.95}}
+@keyframes leafSway{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-12deg)}}
+@keyframes cardArrive{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){.login-gate{align-items:start}.login-layout{grid-template-columns:minmax(0,1fr);max-width:650px;gap:18px}.login-visual-panel h2{font-size:clamp(2rem,7vw,3.2rem);max-width:18ch;margin-top:14px}.login-visual-panel .visual-intro{margin-bottom:10px}.login-scene{height:clamp(230px,34vh,320px);min-height:230px}.login-scene-wrap{min-height:240px}.login-card{justify-self:stretch;max-width:none}.login-visual-foot{margin-top:10px}}
+@media(max-width:520px){.login-gate{padding:14px 12px}.login-layout{gap:15px}.login-visual-panel h2{font-size:2.1rem}.login-scene{height:220px;min-height:220px}.login-scene-wrap{min-height:228px;border-radius:17px}.login-card{border-radius:17px;padding:22px}.login-visual-kicker{font-size:.67rem}.login-visual-foot{font-size:.82rem}.student-chip{max-width:160px}}
+@media(prefers-reduced-motion:reduce){.login-card,.fallback-globe,.fallback-smoke,.fallback-leaf{animation:none!important}.login-submit,.login-fields input,.login-fields select{transition:none!important}}
+
+</style></head><body>
+<section id="loginGate" class="login-gate" aria-labelledby="loginTitle">
+  <div class="login-layout">
+    <div class="login-visual-panel" aria-label="Pengantar visual tentang lingkungan dan kimia hijau">
+      <div class="login-visual-kicker">GREEN CHEMISTRY · SASAMBO</div>
+      <h2>Warna yang indah, lingkungan yang tetap lestari.</h2>
+      <p class="visual-intro">Jelajahi hubungan kimia, pewarnaan tenun, dan keberlanjutan. Lihat bagaimana limbah cair dan emisi dapat menekan ekosistem—serta bagaimana keputusan berbasis bukti membantu kita mencari proses yang lebih bertanggung jawab.</p>
+      <div class="login-scene-wrap">
+        <div id="loginScene" class="login-scene" role="img" aria-label="Animasi 3D bumi, pabrik pewarnaan, asap, aliran air berwarna, dan pohon sebagai gambaran masalah serta pemulihan lingkungan">
+          <div class="login-fallback" aria-hidden="true"><div class="fallback-globe"></div><div class="fallback-factory"></div><div class="fallback-smoke"></div><div class="fallback-river"></div><div class="fallback-leaf"></div></div>
+        </div>
+        <div class="login-scene-label" aria-hidden="true"><span class="scene-tag warning">Air limbah berwarna</span><span class="scene-tag warning">Emisi proses</span><span class="scene-tag positive">Pilihan lebih hijau</span></div>
+      </div>
+      <div class="login-visual-foot"><span class="foot-icon" aria-hidden="true">♻</span><span><b>Dari masalah menuju solusi.</b>Bandingkan air, energi, limbah, mutu warna, serta nilai sosial-budaya sebelum menyimpulkan mana proses yang lebih berkelanjutan.</span></div>
+    </div>
+    <div class="login-card">
+      <div class="login-mark"><span aria-hidden="true">🌿</span> MEDIA PEMBELAJARAN KIMIA INTERAKTIF</div>
+      <h1 id="loginTitle">GREENLAB<br>Sasambo</h1>
+      <p class="lead">Selamat datang! Isi identitas terlebih dahulu untuk memulai pembelajaran kimia hijau dan etnokimia Sasambo.</p>
+      <form id="studentLoginForm" novalidate>
+        <div class="login-fields">
+          <label for="loginFullName">Nama lengkap
+            <input id="loginFullName" name="fullName" type="text" autocomplete="name" minlength="3" maxlength="120" placeholder="Masukkan nama lengkap" required>
+          </label>
+          <label for="loginClass">Kelas
+            <input id="loginClass" name="className" type="text" autocomplete="organization-title" maxlength="60" placeholder="Contoh: XI IPA 2" required>
+          </label>
+          <label for="loginSemester">Semester
+            <select id="loginSemester" name="semester" required>
+              <option value="" selected disabled>Pilih semester</option>
+              <option value="1">Semester 1 — Ganjil</option>
+              <option value="2">Semester 2 — Genap</option>
+              <option value="3">Semester 3 — Ganjil</option>
+              <option value="4">Semester 4 — Genap</option>
+              <option value="5">Semester 5 — Ganjil</option>
+              <option value="6">Semester 6 — Genap</option>
+            </select>
+          </label>
+        </div>
+        <button class="login-submit" type="submit">Masuk ke GREENLAB <span aria-hidden="true">→</span></button>
+        <p id="loginError" class="login-error" role="alert" aria-live="polite"></p>
+      </form>
+      <p class="login-privacy">Identitas dipakai untuk memberi label pada ringkasan dan memisahkan progres setiap siswa pada peramban ini. Data tidak dikirim ke server. Ini adalah identifikasi lokal, bukan sistem akun dengan kata sandi.</p>
+    </div>
+  </div>
+</section>
+<div id="appShell" hidden>
+<script>
+(function(){try{var p=JSON.parse(sessionStorage.getItem('greenlabStudentSession')||'null');if(p&&typeof p.name==='string'&&p.name.trim()&&typeof p.className==='string'&&p.className.trim()&&['1','2','3','4','5','6'].includes(String(p.semester))){document.getElementById('loginGate').hidden=true;document.getElementById('appShell').hidden=false;}}catch(e){}})();
+</script>
+<a class="skip-link" href="#mitos">Lewati navigasi dan langsung ke materi</a>
+<nav aria-label="Navigasi materi"><div class="wrap"><a href="#mitos">Mitos/Fakta</a><a href="#alur">Misi</a><a href="#bahan">Bahan</a><a href="#operasional">Panduan</a><a href="#data-kasus">Data Kasus</a><a href="#protokol">Protokol</a><a href="#sumber">Sumber</a><a href="#kuis">Prinsip</a><a href="#mol">Molekul 3D</a><a href="#lab">Green Lab</a><a href="#metrik">Jejak Hijau</a><a href="#case">Green Case</a><a href="#esd">ESD</a><a href="#rek">Rekomendasi</a><a href="#ref">Refleksi</a><a href="#glos">Glosarium</a>
+<button class="alt" id="th" aria-label="Ganti tema terang atau gelap" style="padding:4px 10px;margin-left:auto">◐</button><div class="xp" aria-live="polite"><span id="xpt">0/12</span><div class="bar"><i id="xpb"></i></div></div><span id="studentLabel" class="student-chip" aria-label="Identitas siswa aktif"></span><button class="alt" id="changeStudent" type="button" style="padding:5px 10px">Ganti siswa</button></div></nav>
+
+<header class="hero"><div class="wrap">
+<h1>GREENLAB<br>Sasambo</h1>
+<p style="font-size:1.15rem;max-width:52ch">Platform kimia digital 3D berbasis etnokimia dan keberlanjutan. Konteksnya: pewarnaan tenun Lombok, Sumbawa, dan Bima.</p>
+<canvas id="cv" width="1000" height="300" tabindex="0" role="application" aria-label="Kanvas motif tenun interaktif. Gunakan tombol panah untuk memilih petak dan spasi atau Enter untuk mewarnai." aria-describedby="canvasHelp"></canvas>
+<p id="canvasHelp" class="note" style="color:#CBD2F0;border-color:#D9A21B;margin:0 0 10px">Akses keyboard: fokuskan kanvas, gerakkan petak dengan tombol panah, lalu tekan spasi atau Enter untuk mewarnai. Pilih ikon penghapus untuk menghapus petak.</p>
+<div class="dyes">Seret di atas kain untuk mencelup. Warna:
+<button style="background:#D9A21B" data-c="#D9A21B" aria-label="Kunyit" aria-pressed="true"></button>
+<button style="background:#3E56C4" data-c="#3E56C4" aria-label="Biru indigo" aria-pressed="false"></button>
+<button style="background:#7FA63A" data-c="#7FA63A" aria-label="Hijau daun" aria-pressed="false"></button>
+<button style="background:#C8431B" data-c="#C8431B" aria-label="Merah" aria-pressed="false"></button>
+<button data-c="" aria-label="Penghapus" aria-pressed="false" style="background:#141C45;font-size:.8rem">⌫</button></div>
+<div class="tools" style="margin:12px 0"><button id="bs">Kuas: kecil</button><button id="un">Urungkan</button><button id="cl">Kosongkan</button><button id="mo">Isi motif contoh</button><span class="kpi" id="kp"></span></div>
+<div class="v3" id="v3c" style="height:250px" role="img" aria-label="Pratinjau 3D kain tenun yang bergelombang, mengikuti warna di kanvas"></div>
+</div></header>
+
+<section id="mitos"><div class="wrap"><h2>Mitos atau fakta?</h2>
+<p>Putuskan dulu, lalu baca penjelasannya. Pertanyaan pemantik: apakah bahan alami selalu berarti prosesnya ramah lingkungan?</p>
+<div class="grid" id="mf"></div><p id="mfs" class="note" style="margin-top:12px" aria-live="polite"></p></div></section>
+
+<section id="alur"><div class="wrap"><h2>12 misi belajar</h2>
+<p>Gunakan daftar ini sebagai pelacak belajar. Beberapa misi tercentang otomatis setelah aktivitas dilakukan; ceklis manual tetap berupa deklarasi diri, bukan bukti asesmen guru.</p>
+<div class="steps" id="steps"></div><div class="card" id="bdg" hidden style="margin-top:18px;border-color:var(--gold)"><h3>🌿 Green Chemist Sasambo</h3><p style="margin:0">Kamu menyelesaikan 12 misi. Salin ringkasanmu di bagian Rekomendasi untuk dipresentasikan dan ditinjau teman.</p></div></div></section>
+
+<section id="bahan"><div class="wrap"><h2>Kartu bahan pewarna</h2>
+<p>Klik kartu untuk membaliknya. Buka minimal tiga kartu untuk menyelesaikan misi eksplorasi konteks.</p>
+<div class="grid" id="bk"></div>
+<p class="note" style="margin-top:12px">Kartu ini ringkasan awal dari pengetahuan umum tentang pewarna alami. Spesies, bagian tanaman, dan cara pengolahan bisa berbeda antar komunitas. Verifikasi dengan pengrajin setempat dan literatur sebelum dipakai sebagai data.</p></div></section>
+
+<section id="kuis"><div class="wrap"><h2>Prinsip Green Chemistry dalam kasus pengrajin</h2>
+<p>Mulai dari dua belas prinsipnya (Anastas dan Warner, 1998). Balik kartu untuk melihat ide intinya dan contoh penerapannya pada konteks pewarnaan. Lalu uji pemahamanmu di bawah.</p>
+<div class="grid" id="pk"></div>
+<h3 style="margin-top:32px">Prinsip mana yang paling tepat?</h3>
+<div class="grid" id="qz"></div><p id="qzs" class="note" style="margin-top:12px" aria-live="polite"></p></div></section>
+
+<section id="mol"><div class="wrap"><h2>Molekul kurkumin 3D</h2>
+<p>Kurkumin adalah pigmen utama kunyit. Putar modelnya, lalu sorot gugus fungsi untuk menyusun hipotesis: bagian mana yang berkaitan dengan warna, perubahan warna pada pH basa, dan peran mordan?</p>
+<div class="lab"><div class="v3" id="v3m" style="height:360px" role="img" aria-label="Model bola-dan-batang 3D kurkumin"></div>
+<div class="card"><b>Sorot gugus</b><div class="opts" id="mg"></div>
+<p class="inf" id="mi" style="margin-top:14px" aria-live="polite"></p>
+<p class="note">Warna atom: abu-abu = karbon, merah = oksigen. Model skematis: atom hidrogen tidak ditampilkan, struktur digambar datar tanpa optimasi geometri, dan ditampilkan dalam bentuk diketo. Distribusi tautomer keto–enol bergantung pada pelarut dan kondisi larutan; model ini tidak menunjukkan kesetimbangan tersebut.</p></div></div></div></section>
+
+
+<section id="operasional"><div class="wrap"><h2>Panduan pelaksanaan dan indikator keberhasilan</h2>
+<p>Bagian ini menjadikan GREENLAB sebagai rancangan pembelajaran yang dapat ditindaklanjuti. Sasaran pengguna: siswa kelas XI yang telah mengenal asam–basa, pH, larutan, serta variabel percobaan. Total waktu usulan: 2 × 45 menit (90 menit), dapat dipisah menjadi dua pertemuan. Video tidak tertanam di halaman ini; guru dapat menampilkan video atau contoh konteks yang telah diperiksa hak pakainya.</p>
+<div class="tbl"><table><thead><tr><th>Tujuan terukur</th><th>Aktivitas/fitur</th><th>Indikator keberhasilan</th><th>Bukti asesmen</th><th>Waktu</th></tr></thead><tbody>
+<tr><td>0. Mengenali konteks dan tujuan pembelajaran.</td><td>Pengantar guru; video atau contoh proses yang dipilih secara sah</td><td>Menyebutkan satu masalah awal dan satu pertanyaan yang ingin diselidiki.</td><td>Pertanyaan pemantik siswa</td><td>5 menit</td></tr>
+<tr><td>1. Mengidentifikasi masalah lingkungan dalam pewarnaan.</td><td>Mitos/Fakta dan pertanyaan pemantik</td><td>Mengidentifikasi ≥2 potensi dampak dan menyebutkan bahwa dampak bergantung pada proses.</td><td>Jawaban awal dan alasan singkat</td><td>8 menit</td></tr>
+<tr><td>2. Menjelaskan hubungan pH dan warna kurkumin secara hati-hati.</td><td>Kartu bahan, model molekul, Green Lab</td><td>Menjelaskan kecenderungan perubahan warna serta menyatakan bahwa model digital bukan data eksperimen.</td><td>Kuis konsep dan catatan pengamatan</td><td>15 menit</td></tr>
+<tr><td>3. Membandingkan alternatif dengan data.</td><td>Kalkulator jejak hijau dan Green Case</td><td>Menghitung sekurang-kurangnya 2 metrik per kg kain dan menunjukkan sumber/label data.</td><td>Tabel perbandingan A–B</td><td>15 menit</td></tr>
+<tr><td>4. Menilai trade-off lingkungan, sosial-budaya, dan ekonomi.</td><td>Analisis ESD</td><td>Menulis minimal satu argumen berbukti untuk tiap dimensi.</td><td>Lembar ESD</td><td>12 menit</td></tr>
+<tr><td>5. Mengajukan rekomendasi yang dapat dipertanggungjawabkan.</td><td>Green Dye Recommendation dan peer review</td><td>Rekomendasi menggunakan ≥2 data, ≥1 prinsip kimia hijau, serta menyebutkan keterbatasan.</td><td>Produk tertulis dan lembar tinjauan teman</td><td>20 menit</td></tr>
+<tr><td>6. Merefleksikan tindakan berkelanjutan.</td><td>Green Reflection</td><td>Menentukan satu tindakan spesifik dan cara memantau pelaksanaannya.</td><td>Refleksi tertulis</td><td>5 menit</td></tr>
+<tr><td>7. Mengomunikasikan hasil dan menegaskan batas kesimpulan.</td><td>Presentasi singkat, umpan balik, dan penutup</td><td>Menyampaikan satu temuan, satu keterbatasan data, dan satu langkah perbaikan.</td><td>Umpan balik lisan/tertulis</td><td>10 menit</td></tr>
+</tbody></table></div>
+<p class="note">Waktu di atas adalah usulan desain, bukan hasil uji kelas. Dua belas prinsip Green Chemistry diperkenalkan melalui kartu; asesmen penerapan berfokus pada prinsip yang relevan dengan kasus, bukan mengharuskan siswa menguasai seluruh prinsip secara mendalam dalam satu pertemuan.</p>
+</div></section>
+
+<section id="data-kasus"><div class="wrap"><h2>Kartu data Green Case: contoh simulasi</h2>
+<p>Gunakan data berikut hanya untuk latihan membandingkan cara berpikir. Angka ini <b>bukan data lapangan dan bukan rekomendasi teknis</b>. Untuk laporan final, ganti dengan hasil pengukuran atau data pengrajin yang terdokumentasi, dengan jumlah kain, jenis serat, target mutu, dan batas sistem yang sebanding.</p>
+<div class="caution"><b>Aturan perbandingan yang adil:</b> gunakan satuan dan massa kain yang sama; catat tahap proses yang dihitung; pisahkan hasil ukur dari perkiraan; dan jangan menyebut suatu proses “lebih hijau” hanya karena satu indikatornya lebih rendah.</div>
+<span class="tag-sim">DATA SIMULASI — JANGAN DIKUTIP SEBAGAI HASIL LAPANGAN</span>
+<div class="tbl" style="margin-top:12px"><table><thead><tr><th>Indikator per 500 g kain</th><th>A: proses pembanding (simulasi)</th><th>B: usulan penghematan (simulasi)</th><th>Cara memperoleh data nyata</th></tr></thead><tbody>
+<tr><td>Air total</td><td>60 L</td><td>35 L</td><td>Ukur volume setiap tahap pencelupan dan bilasan.</td></tr>
+<tr><td>Pewarna kering/ekuivalen bahan</td><td>100 g</td><td>100 g</td><td>Timbang bahan awal; catat metode ekstraksi.</td></tr>
+<tr><td>Persentase zat warna terserap</td><td>40%</td><td>70%</td><td>Gunakan metode pembanding yang sama; jika tidak diukur langsung, tulis sebagai perkiraan dan jelaskan metodenya.</td></tr>
+<tr><td>Mordan</td><td>50 g</td><td>0 g</td><td>Timbang mordan aktual; catat jenis dan konsentrasinya.</td></tr>
+<tr><td>Bahan bakar kayu</td><td>3 kg</td><td>2 kg</td><td>Timbang bahan bakar atau catat energi dengan satuan yang konsisten.</td></tr>
+<tr><td>Mutu warna dan ketahanan luntur</td><td>Belum diukur</td><td>Belum diukur</td><td>Uji warna, pencucian, gosokan, dan cahaya dengan prosedur yang sama; jangan menyimpulkan B lebih baik sebelum mutu diuji.</td></tr>
+<tr><td>Biaya total</td><td>Belum diukur</td><td>Belum diukur</td><td>Catat harga bahan, air, energi, tenaga, dan pengolahan limbah.</td></tr>
+</tbody></table></div>
+<p class="note">Pertanyaan analisis: apakah penghematan air otomatis berarti pilihan terbaik? Jawaban harus mempertimbangkan mutu kain, kebutuhan bahan, keselamatan, pengelolaan limbah, biaya, dan keberlanjutan bahan baku.</p>
+</div></section>
+
+<section id="protokol"><div class="wrap"><h2>Protokol Green Lab skala mikro</h2>
+<p>Aktivitas ini merupakan usulan untuk ditinjau guru sebelum praktik. Simulasi digital tetap dapat digunakan jika fasilitas, waktu, atau pengawasan tidak memadai.</p>
+<div class="revision-panel"><h3>Tujuan dan variabel</h3>
+<ul><li><b>Tujuan:</b> mengamati hubungan kondisi asam–basa dengan perubahan warna ekstrak kunyit, serta membedakan pengamatan dari dugaan tentang ketahanan warna.</li>
+<li><b>Variabel bebas:</b> kondisi larutan (asam, mendekati netral, basa lemah).</li>
+<li><b>Variabel terikat:</b> warna ekstrak/kain yang diamati dengan kondisi pencahayaan sama.</li>
+<li><b>Variabel kontrol:</b> massa kunyit, volume air, waktu ekstraksi, ukuran kain, volume larutan uji, waktu kontak, dan pencahayaan.</li>
+<li><b>Kontrol pembanding:</b> ekstrak kunyit tanpa penambahan larutan uji dan kain yang tidak dicelup.</li></ul>
+<h3>Alat dan bahan</h3><p>Kunyit bubuk 2 g, air 20 mL, gelas bening berlabel, saringan, pengaduk, pipet, potongan kain katun kecil dengan ukuran sama, larutan cuka encer, air, larutan soda kue encer, kertas pH (jika tersedia), sarung tangan dan kacamata pelindung.</p>
+<h3>Langkah kerja</h3><ol><li>Labeli tiga wadah: asam, pembanding, dan basa lemah. Catat pH jika alat tersedia; jangan menganggap label larutan sebagai pengganti pengukuran.</li><li>Campur 2 g kunyit dengan 20 mL air hangat. Aduk selama 10 menit, lalu saring. Gunakan volume ekstrak yang sama untuk tiap kondisi.</li><li>Tambahkan sedikit larutan cuka encer pada sampel asam dan larutan soda kue encer pada sampel basa lemah; sampel pembanding tidak ditambah. Tambahkan bertahap dan catat pH/warna aktual.</li><li>Celupkan potongan kain berukuran sama selama waktu yang sama (misalnya 5 menit). Gunakan alat terpisah atau bilas alat antar-sampel agar tidak terjadi kontaminasi silang.</li><li>Letakkan sampel pada latar putih dan foto/rekam pengamatan di pencahayaan yang sama. Catat warna, pH, waktu, dan hal yang tidak dapat disimpulkan dari pengamatan.</li><li>Jika ingin membahas ketahanan warna, lakukan uji bilas sederhana pada sampel terpisah dengan volume air dan jumlah gerakan yang sama. Ini hanya uji kelas sederhana, bukan standar ketahanan luntur.</li></ol>
+<h3>Keselamatan dan limbah</h3><p>Gunakan kacamata pelindung, hindari mencicipi atau menyentuh mata, dan bersihkan tumpahan segera. Jangan gunakan tunjung/garam logam atau air kapur pada praktik siswa tanpa penilaian risiko dan instruksi guru. Kumpulkan larutan sisa dalam wadah berlabel; ikuti arahan guru/laboran dan aturan setempat, jangan membuang larutan bermordan ke tanah atau saluran air. Jangan mencampur bahan pembersih dengan larutan uji.</p>
+<p class="note">Warna yang tampak pada simulasi 3D dan indeks air/energi/limbah di halaman Green Lab adalah model kualitatif buatan untuk belajar, bukan hasil pengukuran. Jangan salin angka simulasi ke bagian hasil penelitian/laporan sebagai data eksperimen. Gunakan hasil ukur aktual untuk menarik kesimpulan.</p></div>
+</div></section>
+
+<section id="sumber"><div class="wrap"><h2>Keterlacakan sumber etnokimia dan aset</h2>
+<p>Konteks Lombok, Sumbawa, dan Bima tidak boleh dianggap memiliki praktik pewarnaan yang seragam. Referensi umum di bawah mendukung konsep kimia dan keberlanjutan, tetapi <b>tidak membuktikan bahwa suatu bahan atau teknik benar-benar digunakan oleh komunitas Sasambo tertentu</b>. Klaim lokal tetap harus dilacak melalui sumber lokal yang dapat diperiksa atau wawancara dengan persetujuan narasumber.</p>
+<div class="tbl"><table><thead><tr><th>Klaim/konteks</th><th>Sumber yang wajib dicatat</th><th>Status bukti</th></tr></thead><tbody>
+<tr><td>Nama lokal bahan pewarna dan bagian tanaman yang digunakan</td><td>Nama pengrajin/narasumber (dengan persetujuan), komunitas/lokasi, tanggal wawancara; atau penulis, tahun, judul, halaman publikasi.</td><td>Perlu diverifikasi sebelum klaim lokal digunakan.</td></tr>
+<tr><td>Praktik pewarnaan pada satu komunitas tertentu</td><td>Lokasi spesifik, tahap proses, jenis serat, mordan, dan dokumentasi yang diizinkan.</td><td>Jangan digeneralisasi ke seluruh Sasambo.</td></tr>
+<tr><td>Informasi kimia tentang kurkumin, indigo, tanin, dan mordan</td><td>Publikasi ilmiah/teks kimia dengan penulis, tahun, judul, penerbit/jurnal, DOI atau URL, dan halaman bila tersedia.</td><td>Perlu dipasangkan dengan klaim yang didukung.</td></tr>
+<tr><td>Foto, video, motif, dan aset digital</td><td>Pembuat/pemilik, sumber, lisensi/izin, tanggal akses, serta atribusi yang diminta.</td><td>Jangan gunakan aset tanpa izin/lisensi yang sesuai.</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:24px">Rujukan umum yang dapat diakses</h3>
+<ul class="ref-list">
+<li>Anastas, P. T., &amp; Warner, J. C. (1998). <i>Green Chemistry: Theory and Practice</i>. Oxford University Press. Rujukan dasar untuk 12 prinsip kimia hijau. <a href="https://www.acs.org/green-chemistry-sustainability/principles/12-principles-of-green-chemistry.html" target="_blank" rel="noopener noreferrer">Ringkasan 12 prinsip oleh American Chemical Society</a>.</li>
+<li>Pizzicato, B., Pacifico, S., Cayuela, D., Mijas, G., &amp; Riba-Moliner, M. (2023). “Advancements in Sustainable Natural Dyes for Textile Applications: A Review.” <i>Molecules, 28</i>(16), 5954. <a href="https://doi.org/10.3390/molecules28165954" target="_blank" rel="noopener noreferrer">https://doi.org/10.3390/molecules28165954</a>. Membahas potensi dan keterbatasan pewarna alami, termasuk ketahanan warna, reproduksibilitas, serta kebutuhan proses.
+</li>
+<li>Benli, H. (2024). “Bio-mordants: a review.” <i>Environmental Science and Pollution Research, 31</i>, 20714–20771. <a href="https://doi.org/10.1007/s11356-024-32174-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1007/s11356-024-32174-8</a>. Tinjauan tentang mordan berbasis hayati dan alternatif terhadap garam logam; tidak berarti semua mordan nabati otomatis aman atau efektif.
+</li>
+<li>Lin, J., Ye, W., Xie, M., et al. (2023). “Environmental impacts and remediation of dye-containing wastewater.” <i>Nature Reviews Earth &amp; Environment, 4</i>, 785–803. <a href="https://doi.org/10.1038/s43017-023-00489-8" target="_blank" rel="noopener noreferrer">https://doi.org/10.1038/s43017-023-00489-8</a>. Konteks umum pengelolaan air limbah berwarna; temuan tentang limbah industri tidak boleh langsung dianggap mewakili proses pengrajin skala kecil.
+</li>
+<li>Ghosh, M., &amp; Sarkar, N. (2024). “Exploring the World of Curcumin: Photophysics, Photochemistry, and Applications in Nanoscience and Biology.” <i>ChemBioChem, 25</i>(23), e202400335. <a href="https://doi.org/10.1002/cbic.202400335" target="_blank" rel="noopener noreferrer">https://doi.org/10.1002/cbic.202400335</a>. Tinjauan sifat optik, sistem terkonjugasi, tautomerisme, dan stabilitas kurkumin; kondisi larutan memengaruhi perilakunya.
+</ul>
+<p class="note">Gunakan rujukan sesuai klaim yang didukung. Periksa teks lengkap sebelum mengambil angka, metode, atau kesimpulan. Rujukan di atas belum menggantikan sumber etnografi/etnokimia spesifik Lombok, Sumbawa, dan Bima.</p>
+</div></section>
+
+<section id="lab"><div class="wrap"><h2>Green Lab: kunyit, pH, dan mordan</h2>
+<p>Kurkumin dalam kunyit dapat menunjukkan perubahan warna ketika kondisi larutan berubah, terutama pada kondisi basa. Pratinjau di bawah adalah <b>model kualitatif ilustratif</b>; warna layar, ambang pH, serta indeks air/energi/limbah bukan hasil pengukuran dan bukan prediksi ketahanan warna nyata.</p>
+<div class="lab"><div>
+<div class="v3" id="v3l" style="height:390px" role="img" aria-label="Gelas kimia 3D berisi larutan kunyit dan kain yang bisa dicelup"></div>
+<div class="opts"><button id="dp">Celup kain</button><button class="alt" id="nw">Kain baru</button></div>
+<div class="cloth" id="cloth" title="Perkiraan warna akhir kain"></div><span style="font-size:.82rem;color:var(--mut)">Perkiraan warna akhir kain (pratinjau 2D)</span></div>
+<div class="card"><label for="ph"><b>pH: <span id="phv">5.0</span></b></label><input type="range" id="ph" min="1" max="13" step="0.5" value="5">
+<p id="phtxt" style="margin-top:10px"></p>
+<label for="mor"><b>Zat bantu/perlakuan simulasi</b></label><select id="mor"><option value="0">Tanpa mordan</option><option value="1">Tawas (mordan; efek bergantung sistem)</option><option value="2">Air kapur (pengatur pH; bukan selalu mordan)</option><option value="3">Tunjung (garam besi; risiko perlu dinilai)</option></select>
+<p id="mortxt" style="font-size:.93rem;color:var(--mut);margin:6px 0 10px"></p>
+<div class="row"><label for="tmp">Suhu</label><input type="range" id="tmp" min="25" max="95" step="5" value="25"><b id="tmv">25 °C</b></div>
+<div class="row"><label for="tim">Waktu celup</label><input type="range" id="tim" min="5" max="60" step="5" value="15"><b id="tiv">15 mnt</b></div>
+<div class="row"><label for="rin">Bilasan</label><input type="range" id="rin" min="1" max="6" value="2" aria-label="Jumlah bilasan"><b id="rinv">2×</b></div>
+<p id="rintxt" style="margin:0 0 10px;font-size:.93rem;color:var(--mut)"></p>
+<b>Indeks simulasi (angka ilustratif; bukan satuan dan bukan hasil eksperimen)</b><div id="ix"></div>
+<p id="up" style="font-size:.93rem;margin:10px 0"></p>
+<button id="lg" style="margin-bottom:12px">Catat percobaan ini</button>
+<p class="note">Ini model kualitatif untuk melatih penalaran, bukan hasil pengukuran. Angka indeks dibuat untuk menunjukkan arah trade-off, bukan untuk menghitung konsumsi nyata. Kurkumin tidak otomatis menghasilkan warna yang tahan luntur; nilai pH, suhu, bahan kain, konsentrasi ekstrak, dan mordan harus diuji dengan metode yang sebanding. Jangan gunakan pilihan “air kapur” atau “tunjung” pada praktik nyata tanpa penilaian risiko dan arahan guru/laboran.</p></div></div>
+<div class="card" style="margin-top:18px"><b>Jurnal percobaan</b><p class="note" style="margin:6px 0 10px">Bandingkan beberapa kondisi, lalu tulis apa yang kamu amati dan apa yang masih perlu diuji. Ubah satu variabel per percobaan agar perbandingannya adil.</p><div class="tbl"><table><thead><tr><th>#</th><th>pH</th><th>Zat bantu/perlakuan</th><th>Suhu</th><th>Menit</th><th>Bilas</th><th>Air</th><th>Energi</th><th>Limbah</th><th>Warna</th><th>Observasi</th><th></th></tr></thead><tbody id="lgb"></tbody></table></div></div></div></section>
+
+<section id="metrik"><div class="wrap"><h2>Kalkulator jejak hijau</h2>
+<p>Bandingkan praktik saat ini (A) dengan usulan perbaikan (B) memakai data yang kamu kumpulkan dari pengrajin atau percobaan. Isi angka nyata, bukan perkiraan asal. Untuk tiap skenario, gunakan satuan dan basis kain yang sama; data simulasi hanya untuk mempelajari cara kalkulator bekerja.</p>
+<div class="card"><div class="tbl"><div id="mt"></div></div>
+<div class="opts"><button class="alt" id="mex">Isi contoh ilustrasi</button><button class="alt" id="mcl">Kosongkan</button></div>
+<p id="mtstatus" class="statusline" role="status">Isi seluruh data skenario A untuk melihat hasil.</p>
+<p class="note" style="margin-top:10px">Contoh ilustrasi hanya untuk melihat cara kerja kalkulator. Angkanya bukan data lapangan. Hitungan menganggap semua mordan sebagai limbah dan mengubah 1 L air menjadi kira-kira 1 kg. E-factor sederhana di sini hanya mencakup sisa pewarna yang tidak terserap dan massa mordan; rasio yang memasukkan air ditampilkan terpisah karena definisi batas sistem sangat memengaruhi hasil.</p></div>
+<div class="card" style="margin-top:16px"><div class="mo" style="font-weight:700"><span>Metrik</span><span>A</span><span>B</span><span>Beda</span></div><div id="mo2" aria-live="polite"><p class="note" style="margin-top:10px">Isi minimal skenario A (massa kain harus lebih dari 0).</p></div></div></div></section>
+
+<section id="case"><div class="wrap"><h2>Green Case: bandingkan alternatif</h2>
+<p>Pilih alternatif, beri skor 1–5 per kriteria (5 = paling baik) berdasarkan data yang kamu kumpulkan. Untuk air, energi, dan limbah, skor 5 berarti kebutuhan/dampaknya relatif lebih rendah; untuk biaya dan budaya, tetapkan dulu ukuran “lebih baik” dan jelaskan dasarnya. Radar dan batang 3D hanya memvisualisasikan skor yang kamu masukkan—bukan mengukur dampak secara otomatis.</p>
+<div class="lab"><div class="card"><div class="opts" id="altT" role="group" aria-label="Alternatif"></div><div id="sl" style="margin-top:12px"></div>
+<b style="display:block;margin-top:14px">Bobot kriteria (1 = kurang penting, 3 = sangat penting)</b><div id="wt"></div><p class="note" style="margin-top:10px">Skor awal netral (3). Isi dengan bukti, bukan kesan.</p></div>
+<div class="card"><svg id="rad" viewBox="0 0 300 290" width="100%" role="img" aria-label="Diagram radar perbandingan alternatif"></svg><div class="leg" id="leg"></div><div id="rk" style="margin-top:12px"></div></div></div>
+<div class="v3" id="v3b" style="height:340px;margin-top:18px" role="img" aria-label="Diagram batang 3D skor tiap alternatif pada tiap kriteria"></div></div></section>
+
+<section id="esd"><div class="wrap"><h2>Analisis ESD: tiga sudut pandang</h2><p>Pendidikan untuk pembangunan berkelanjutan memeriksa pilihan dari sisi lingkungan, sosial-budaya, dan ekonomi sekaligus. Tulis minimal satu kalimat berbukti untuk tiap sudut, lalu beri skor untuk alternatif pilihanmu.</p><div class="grid" id="esg"></div><div class="card" id="esr" style="margin-top:14px" aria-live="polite"></div></div></section>
+
+<section id="rek"><div class="wrap"><h2>Green Dye Recommendation</h2>
+<p>Susun rekomendasimu, minta tinjauan teman, lalu cek mandiri dengan rubrik.</p>
+<div class="lab"><div><label for="alt"><b>Alternatif yang direkomendasikan</b></label><select id="alt"></select>
+<label for="rt" style="display:block;margin-top:12px"><b>Argumen berbasis bukti</b> <span id="wc" style="color:var(--mut)">(0 kata)</span></label><textarea id="rt" placeholder="Jelaskan pilihanmu: konsep kimia, prinsip green chemistry, dampak lingkungan-sosial-ekonomi, dan konteks Sasambo."></textarea><div class="ind" id="ind" aria-live="polite"></div><p class="note" id="hint"></p>
+<div class="opts"><button id="cpb">Salin ringkasan</button><button class="alt" id="dl">Unduh .txt</button><button class="alt" id="pr">Cetak</button></div> <span id="cps" aria-live="polite" style="font-size:.9rem;color:var(--mut)"></span><textarea id="sm" readonly hidden rows="8" style="margin-top:10px" aria-label="Ringkasan"></textarea></div>
+<div><div class="card"><b>Cek rubrik mandiri</b><div id="rb"></div><div class="score" id="sc">0</div><span style="color:var(--mut)">dari 100 (penilaian diri, bukan nilai akhir)</span></div>
+<div class="card" style="margin-top:14px"><b>Kartu peer review</b><p class="note" style="margin:6px 0">Diisi setelah teman benar-benar meninjau rekomendasimu. Cek setiap dimensi yang sudah dibaca/ditinjau, lalu catat identitas penelaah, tanggal, versi, dan saran konkret.</p><div id="prc"></div><div class="small-input"><label>Nama penelaah (diisi setelah review nyata)<input id="reviewer" type="text" placeholder="Nama/inisial penelaah"></label><label>Tanggal review<input id="reviewdate" type="text" placeholder="YYYY-MM-DD"></label><label>Versi yang ditinjau<input id="reviewversion" type="text" placeholder="Contoh: v3"></label></div><label for="prt" class="sr">Saran teman</label><textarea id="prt" placeholder="Saran konkret: bagian mana yang perlu bukti lebih kuat?"></textarea><button type="button" class="alt" id="reviewDone" style="margin-top:8px">Konfirmasi peer review selesai</button><p id="reviewStatus" class="statusline" role="status">Misi peer review belum dikonfirmasi.</p><p class="note">Isi hanya setelah teman benar-benar meninjau. Simpan komentar asli atau tangkapan layar sebagai lampiran; isian halaman ini bukan verifikasi independen bahwa review telah terjadi.</p></div></div></div></div></section>
+
+<section id="ref"><div class="wrap"><h2>Green Reflection</h2>
+<label for="rf"><b>Apa yang dapat saya lakukan untuk mendukung kimia yang lebih berkelanjutan?</b></label>
+<textarea id="rf" placeholder="Tulis refleksimu. Tersimpan di peramban ini."></textarea><p class="note">Catatan refleksi tersimpan secara lokal di peramban pada perangkat ini. Jangan masukkan informasi sensitif jika perangkat digunakan bersama.</p><div class="card" style="margin-top:16px"><b>Rencana tindakan (centang yang akan kamu lakukan)</b><div id="ap"></div></div></div></section>
+
+<section id="glos"><div class="wrap"><h2>Glosarium</h2>
+<label for="gq" class="sr">Cari istilah</label><input type="text" id="gq" placeholder="Cari istilah, misalnya mordan atau E-factor" style="max-width:420px;margin-bottom:14px"><div class="grid" id="gl"></div></div></section>
+
+<footer><div class="wrap">Disusun oleh Kelompok G: Nasril Ilham, Muhammad Gilang Maulana, Eka Ayu Sukma Ariani. Kimia untuk Budaya, Budaya untuk Keberlanjutan.
+<p class="statusline" id="saveStatus" role="status">Progres disimpan secara lokal pada peramban ini jika penyimpanan tersedia.</p>
+<div class="opts"><button class="alt" id="backup">Ekspor cadangan progres (.json)</button><button class="alt" id="importBackup">Impor cadangan progres</button><input type="file" id="importFile" accept="application/json,.json" hidden></div>
+<p class="note">Ekspor cadangan sebelum berganti perangkat atau menghapus data peramban. File cadangan berisi jawaban, refleksi, dan catatan yang kamu masukkan; simpan dengan aman.</p>
+<button class="alt" id="rs" style="margin-top:12px">Reset semua progres</button></div></footer>
+</div><!-- /appShell -->
+
+<script>
+const $=id=>document.getElementById(id);
+const SESSION_PROFILE_KEY='greenlabStudentSession';
+function readActiveStudent(){try{const p=JSON.parse(sessionStorage.getItem(SESSION_PROFILE_KEY)||'null');if(p&&typeof p.name==='string'&&p.name.trim()&&typeof p.className==='string'&&p.className.trim()&&['1','2','3','4','5','6'].includes(String(p.semester)))return {name:p.name.trim(),className:p.className.trim(),semester:String(p.semester)};}catch(e){}return null}
+const ACTIVE_STUDENT=readActiveStudent();
+function studentStorageKey(profile=ACTIVE_STUDENT){if(!profile)return 'gls2_pending';const raw=[profile.name,profile.className,profile.semester].map(v=>String(v).normalize('NFKC').trim().toLocaleLowerCase('id-ID')).join('|');let h1=2166136261,h2=2246822519;for(let i=0;i<raw.length;i++){const c=raw.charCodeAt(i);h1=Math.imul(h1^c,16777619);h2=Math.imul(h2^(c+i),3266489917);h2^=h2>>>13}return 'gls2_student_'+(h1>>>0).toString(36)+'_'+(h2>>>0).toString(36)}
+const STATE_KEY=studentStorageKey();
+const freshState=()=>({version:2,d:[],rf:'',rt:'',alt:0,rb:[],cells:{},lg:[],sc:null,wt:[2,2,2,2,2],esd:['','',''],es:[3,3,3],ap:[],th:'',fl:[],met:{A:['','','','','',''],B:['','','','','','']},pr:{c:[],t:''},prmeta:{},mf:{answered:{},picks:{},score:0},quiz:{answered:{},picks:{},solved:{},score:0}});
+function cleanState(raw){
+ const d=freshState(),r=raw&&typeof raw==='object'?raw:{};const x={...d,...r};
+ const nums=(v,max)=>Array.isArray(v)?[...new Set(v.map(Number).filter(n=>Number.isInteger(n)&&n>=0&&n<max))]:[];
+ x.d=nums(x.d,12);x.rb=nums(x.rb,6);x.ap=nums(x.ap,5);x.fl=nums(x.fl,6);
+ x.rf=typeof x.rf==='string'?x.rf:'';x.rt=typeof x.rt==='string'?x.rt:'';x.alt=Number.isInteger(+x.alt)&&+x.alt>=0&&+x.alt<3?+x.alt:0;
+ x.cells=x.cells&&typeof x.cells==='object'&&!Array.isArray(x.cells)?x.cells:{};
+ x.lg=Array.isArray(x.lg)?x.lg.filter(v=>v&&typeof v==='object').slice(-12):[];
+ x.wt=Array.isArray(x.wt)&&x.wt.length===5?x.wt.map(v=>Math.max(1,Math.min(3,parseInt(v,10)||2))):d.wt;
+ x.esd=Array.isArray(x.esd)&&x.esd.length===3?x.esd.map(v=>typeof v==='string'?v:''):d.esd;
+ x.es=Array.isArray(x.es)&&x.es.length===3?x.es.map(v=>Math.max(1,Math.min(5,parseInt(v,10)||3))):d.es;
+ const six=v=>Array.isArray(v)&&v.length===6?v.map(z=>z==null?'':String(z)):['','','','','',''];x.met={A:six(x.met&&x.met.A),B:six(x.met&&x.met.B)};
+ x.pr=x.pr&&typeof x.pr==='object'?x.pr:{};x.pr={c:nums(x.pr.c,4),t:typeof x.pr.t==='string'?x.pr.t:''};
+ x.prmeta=x.prmeta&&typeof x.prmeta==='object'?x.prmeta:{};
+ x.mf=x.mf&&typeof x.mf==='object'?x.mf:{};x.mf={answered:x.mf.answered&&typeof x.mf.answered==='object'?x.mf.answered:{},picks:x.mf.picks&&typeof x.mf.picks==='object'?x.mf.picks:{},score:Math.max(0,Math.min(8,parseInt(x.mf.score,10)||0))};
+ x.quiz=x.quiz&&typeof x.quiz==='object'?x.quiz:{};x.quiz={answered:x.quiz.answered&&typeof x.quiz.answered==='object'?x.quiz.answered:{},picks:x.quiz.picks&&typeof x.quiz.picks==='object'?x.quiz.picks:{},solved:x.quiz.solved&&typeof x.quiz.solved==='object'?x.quiz.solved:{},score:Math.max(0,Math.min(10,parseInt(x.quiz.score,10)||0))};
+ x.sc=Array.isArray(x.sc)&&x.sc.length===3&&x.sc.every(row=>Array.isArray(row)&&row.length===5)?x.sc.map(row=>row.map(v=>Math.max(1,Math.min(5,parseInt(v,10)||3)))):null;
+ x.th=['light','dark'].includes(x.th)?x.th:'';
+ // Ceklis peer-review lama terkadang tercentang hanya karena ringkasan disalin; jangan anggap selesai tanpa metadata review.
+ const pm=x.prmeta||{};if(!(String(pm.reviewer||'').trim()&&String(pm.reviewdate||'').trim()&&String(pm.reviewversion||'').trim()&&x.pr.c.length===4&&x.pr.t.trim().length>=20))x.d=x.d.filter(i=>i!==8);
+ return x;
+}
+function loadState(){try{return cleanState(JSON.parse(localStorage.getItem(STATE_KEY)||'{}'))}catch(e){return freshState()}}
+let S=loadState();
+function save(){try{localStorage.setItem(STATE_KEY,JSON.stringify(S));const st=document.getElementById('saveStatus');if(st)st.textContent='Progres tersimpan otomatis di peramban perangkat ini.';return true}catch(e){const st=document.getElementById('saveStatus');if(st)st.textContent='Penyimpanan otomatis tidak tersedia. Ekspor cadangan secara berkala.';return false}}
+const RED=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const has3=typeof THREE!=='undefined';
+const scenes=[];let texDirty=true;
+
+/* ===== 3D helper ===== */
+function mk3(el,o){o=o||{};
+ const fail=m=>{el.innerHTML='<p class="note" style="padding:16px;color:#CBD2F0;border-color:#D9A21B">'+m+'</p>';return null};
+ if(!has3)return fail('Tampilan 3D butuh koneksi internet untuk memuat pustaka Three.js. Fitur lain tetap berjalan.');
+ let r;try{r=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){return fail('Peramban ini tidak mendukung WebGL, jadi tampilan 3D tidak bisa dimuat.')}
+ const sc=new THREE.Scene(),cm=new THREE.PerspectiveCamera(o.fov||45,1,.1,100);
+ const cp=o.cam||[0,1,5],lk=o.look||[0,0,0];cm.position.set(cp[0],cp[1],cp[2]);cm.lookAt(lk[0],lk[1],lk[2]);
+ sc.add(new THREE.AmbientLight(0xffffff,.8));const dl=new THREE.DirectionalLight(0xffffff,.65);dl.position.set(3,5,4);sc.add(dl);
+ const P={r,sc,cm,g:new THREE.Group(),vis:false,spin:o.spin||0,lim:o.lim||0,drag:false,upd:null,last:0};sc.add(P.g);
+ r.setPixelRatio(Math.min(window.devicePixelRatio||1,2));r.domElement.setAttribute('aria-hidden','true');el.appendChild(r.domElement);
+ const h=document.createElement('div');h.className='hint';h.textContent='Seret untuk memutar';el.appendChild(h);
+ const rs=()=>{const w=el.clientWidth,hh=el.clientHeight;if(!w||!hh)return;r.setSize(w,hh,false);cm.aspect=w/hh;cm.updateProjectionMatrix()};
+ new ResizeObserver(rs).observe(el);rs();
+ new IntersectionObserver(e=>{P.vis=e[e.length-1].isIntersecting}).observe(el);
+ let lx=0,ly=0;
+ el.addEventListener('pointerdown',e=>{P.drag=true;lx=e.clientX;ly=e.clientY;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+ el.addEventListener('pointermove',e=>{if(!P.drag)return;P.g.rotation.y+=(e.clientX-lx)*.01;P.g.rotation.x=Math.max(-.6,Math.min(.6,P.g.rotation.x+(e.clientY-ly)*.006));if(P.lim)P.g.rotation.y=Math.max(-P.lim,Math.min(P.lim,P.g.rotation.y));lx=e.clientX;ly=e.clientY});
+ const up=()=>{P.drag=false};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+ scenes.push(P);return P}
+function loop(ms){requestAnimationFrame(loop);const t=ms/1000;
+ for(const P of scenes){if(!P.vis)continue;if(P.spin&&!P.drag&&!RED)P.g.rotation.y+=P.spin;
+  const dt=Math.min(.05,P.last?t-P.last:.016);P.last=t;if(P.upd)P.upd(t,dt);P.r.render(P.sc,P.cm)}}
+requestAnimationFrame(loop);
+function mixc(a,b,t){return a.map((x,i)=>Math.round(x+(b[i]-x)*t))}
+function col(a){return new THREE.Color(a[0]/255,a[1]/255,a[2]/255)}
+
+/* ===== Animasi 3D halaman pembuka: limbah pewarna, emisi, dan pemulihan ===== */
+(function initLoginEcoScene(){
+ const host=$('loginScene');if(!host)return;
+ const fallback='<div class="login-fallback" aria-hidden="true"><div class="fallback-globe"></div><div class="fallback-factory"></div><div class="fallback-smoke"></div><div class="fallback-river"></div><div class="fallback-leaf"></div></div>';
+ if(!has3){host.innerHTML=fallback;return;}
+ const P=mk3(host,{cam:[0,.1,12.7],look:[0,-.15,0],fov:39,spin:0});
+ if(!P){host.innerHTML=fallback;return;}
+ host.classList.add('is-live');
+ const root=P.g;
+ const mat=(color,roughness=.72,extra={})=>new THREE.MeshStandardMaterial({color,roughness,...extra});
+ const addMesh=(geo,material,parent=root)=>{const m=new THREE.Mesh(geo,material);parent.add(m);return m};
+ const sphere=(radius,material,segments=24)=>addMesh(new THREE.SphereGeometry(radius,segments,Math.max(12,Math.floor(segments*.7))),material);
+
+ // Bumi berlapis dengan daratan skematis, garis lintang, dan atmosfer.
+ const earth=new THREE.Group();earth.position.set(-2.05,.55,.15);root.add(earth);
+ addMesh(new THREE.SphereGeometry(1.88,48,36),mat(0x16456d,.42),earth);
+ const atmosphere=addMesh(new THREE.SphereGeometry(1.96,42,30),new THREE.MeshBasicMaterial({color:0x69d6df,transparent:true,opacity:.105,side:THREE.BackSide,depthWrite:false}),earth);
+ atmosphere.scale.set(1.045,1.045,1.045);
+ const landMat=mat(0x63ad77,.9,{side:THREE.DoubleSide});
+ const landLight=mat(0x89c889,.88,{side:THREE.DoubleSide});
+ function addLand(points,material=landMat){
+  const shape=new THREE.Shape();points.forEach((p,i)=>{const x=THREE.MathUtils.degToRad(p[0]),y=THREE.MathUtils.degToRad(p[1]);if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y)});shape.closePath();
+  const geo=new THREE.ShapeGeometry(shape,8),a=geo.attributes.position,R=1.897;
+  for(let i=0;i<a.count;i++){const lon=a.getX(i),lat=a.getY(i),cl=Math.cos(lat);a.setXYZ(i,R*cl*Math.sin(lon),R*Math.sin(lat),R*cl*Math.cos(lon));}
+  geo.computeVertexNormals();const mesh=addMesh(geo,material,earth);mesh.material.side=THREE.DoubleSide;return mesh;
+ }
+ addLand([[-157,58],[-140,68],[-119,62],[-105,50],[-86,48],[-78,30],[-99,12],[-116,25],[-130,42]]);
+ addLand([[-80,10],[-62,6],[-48,-7],[-51,-28],[-67,-54],[-76,-25],[-82,-3]]);
+ addLand([[-12,70],[20,65],[43,48],[33,28],[16,8],[5,-34],[-9,-8],[-18,21],[-27,42]],landLight);
+ addLand([[34,61],[62,69],[103,59],[146,48],[157,23],[127,2],[105,8],[86,-1],[72,21],[48,28]]);
+ addLand([[112,-12],[151,-10],[154,-29],[133,-42],[115,-29]]);
+ addLand([[44,-13],[51,-18],[49,-27],[43,-23]],landLight);
+ // Garis orbit tipis sebagai penegas visual model global.
+ const orbitMat=new THREE.MeshBasicMaterial({color:0x9ce5e3,transparent:true,opacity:.35,depthWrite:false});
+ const equator=addMesh(new THREE.TorusGeometry(1.91,.008,6,100),orbitMat,earth);equator.rotation.x=Math.PI/2;
+ const meridian=addMesh(new THREE.TorusGeometry(1.91,.006,6,100),new THREE.MeshBasicMaterial({color:0x85bfe6,transparent:true,opacity:.22,depthWrite:false}),earth);meridian.rotation.y=Math.PI/2;
+
+ // Aliran sungai: lapisan biru dan aliran warna dari proses pewarnaan tekstil.
+ const waterPoints=[new THREE.Vector3(5.0,-2.25,.45),new THREE.Vector3(3.4,-2.32,.65),new THREE.Vector3(1.8,-2.7,.82),new THREE.Vector3(.1,-2.45,1.02),new THREE.Vector3(-1.5,-2.75,1.08),new THREE.Vector3(-3.2,-2.52,.88),new THREE.Vector3(-5.2,-2.7,.55)];
+ const riverCurve=new THREE.CatmullRomCurve3(waterPoints);
+ addMesh(new THREE.TubeGeometry(riverCurve,90,.19,12,false),new THREE.MeshStandardMaterial({color:0x158baf,roughness:.24,metalness:.16,transparent:true,opacity:.9}),root);
+ const dyeCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(2.55,-1.5,.9),new THREE.Vector3(2.1,-1.85,1.0),new THREE.Vector3(1.2,-2.16,1.05),new THREE.Vector3(.2,-2.43,1.09),new THREE.Vector3(-1.1,-2.64,1.08),new THREE.Vector3(-2.5,-2.57,.94),new THREE.Vector3(-3.5,-2.58,.78)]);
+ addMesh(new THREE.TubeGeometry(dyeCurve,80,.075,10,false),new THREE.MeshStandardMaterial({color:0xa44291,roughness:.28,transparent:true,opacity:.86,emissive:0x28102c}),root);
+ // Partikel mengikuti aliran, memberi kesan air yang terus bergerak.
+ const flow=[];
+ for(let i=0;i<22;i++){
+  const color=i%3===0?0xffc46a:(i%3===1?0xe66cb0:0x77e5e1);
+  const m=addMesh(new THREE.SphereGeometry(i%4===0?.055:.032,10,8),new THREE.MeshBasicMaterial({color,transparent:true,opacity:.9}),root);
+  flow.push({m,offset:i/22,speed:.035+(i%5)*.005,curve:i%4===0?riverCurve:dyeCurve});
+ }
+
+ // Bangunan proses pewarnaan dan cerobong dengan kepulan asap yang bergerak.
+ const factory=new THREE.Group();factory.position.set(2.02,-.93,.22);root.add(factory);
+ const concrete=mat(0x68788a,.9),darkMetal=mat(0x34475c,.7),windowMat=new THREE.MeshStandardMaterial({color:0xf0b86b,emissive:0x66411a,emissiveIntensity:.25,roughness:.5});
+ const main=addMesh(new THREE.BoxGeometry(1.25,.9,.82),concrete,factory);main.position.set(0,0,0);
+ const wing=addMesh(new THREE.BoxGeometry(.76,.62,.72),darkMetal,factory);wing.position.set(-.82,-.14,-.04);
+ const roof=addMesh(new THREE.BoxGeometry(1.35,.11,.91),mat(0x536275,.8),factory);roof.position.set(0,.49,.02);
+ for(let r=0;r<3;r++)for(let c=0;c<4;c++){const win=addMesh(new THREE.BoxGeometry(.13,.12,.025),windowMat,factory);win.position.set(-.43+c*.28,-.04+r*.22,.425)}
+ const chimney=[];
+ [[-.34,.9,.0],[.25,.78,-.1]].forEach((d,i)=>{const ch=addMesh(new THREE.CylinderGeometry(.105,.14,d[1],16),darkMetal,factory);ch.position.set(d[0],d[1]/2+.48,d[2]);const rim=addMesh(new THREE.CylinderGeometry(.13,.13,.07,16),mat(0x8b9aa6,.6),factory);rim.position.set(d[0],d[1]+.5,d[2]);chimney.push({x:2.02+d[0],y:-.93+d[1]+.53,z:.22+d[2],phase:i*.5})});
+ const smoke=[];
+ chimney.forEach((ch,ci)=>{for(let j=0;j<7;j++){const sm=addMesh(new THREE.SphereGeometry(.13+(j%3)*.025,12,10),new THREE.MeshBasicMaterial({color:j%2?0x8796a5:0x637486,transparent:true,opacity:.25,depthWrite:false}),root);smoke.push({m:sm,base:ch,phase:j/7,ci,spread:(j%3-1)*.2})}});
+
+ // Pohon kecil dan tunas: simbol pemulihan yang memerlukan pilihan proses lebih baik.
+ function makeTree(x,y,scale,young=false){
+  const tree=new THREE.Group();tree.position.set(x,y,.62);tree.scale.setScalar(scale);root.add(tree);
+  const trunk=addMesh(new THREE.CylinderGeometry(.065,.105,young?.62:.9,10),mat(0x8a6748,.95),tree);trunk.position.y=young?.28:.4;
+  const foliageMat=mat(young?0x8ed17e:0x4caa73,.82),foliage2=mat(young?0xb0e18a:0x6fca83,.78);
+  const top=addMesh(new THREE.IcosahedronGeometry(young?.25:.48,1),foliageMat,tree);top.position.set(0,young?.66:1.03,0);top.scale.set(1,1.05,.82);
+  if(!young){const l=addMesh(new THREE.IcosahedronGeometry(.34,1),foliage2,tree);l.position.set(-.26,.83,.08);l.scale.set(1,.95,.82);const r=addMesh(new THREE.IcosahedronGeometry(.32,1),foliageMat,tree);r.position.set(.28,.86,-.06);r.scale.set(1,.92,.8)}
+  return tree;
+ }
+ makeTree(-4.85,-1.78,.74,false);const sapling=makeTree(4.6,-1.65,.76,true);
+ // Tanah dangkal di bawah pepohonan dan pabrik.
+ const soil=addMesh(new THREE.TorusGeometry(1.0,.035,8,48),new THREE.MeshStandardMaterial({color:0x628a67,roughness:1,transparent:true,opacity:.8}),root);soil.position.set(-4.85,-2.25,.55);soil.scale.set(1.15,.5,1);
+ // Partikel daun kecil melayang, memberi gerak organik pada komposisi.
+ const leaves=[];
+ for(let i=0;i<8;i++){const l=addMesh(new THREE.SphereGeometry(.075,10,8),mat(i%2?0x78c77c:0xb4e08c,.7),root);l.scale.set(1.7,.45,.3);leaves.push({m:l,x:-4.9+(i*1.27)%9.5,y:-.3+(i%4)*.55,phase:i*.82,speed:.25+(i%3)*.08})}
+ // Titik-titik jauh yang memberi kedalaman tanpa mengambil perhatian dari form login.
+ for(let i=0;i<32;i++){const dot=addMesh(new THREE.SphereGeometry(.012+(i%3)*.004,6,6),new THREE.MeshBasicMaterial({color:i%4?0x92c8d9:0xb6e6a3,transparent:true,opacity:.35+(i%3)*.13}),root);dot.position.set(-6.2+(i*1.37)%12.4,1.8+Math.sin(i*2.14)*1.4,-1.2-(i%5)*.45)}
+ P.upd=(t,dt)=>{
+  // Tetap letakkan objek pada posisi yang benar ketika pengguna meminta gerakan dikurangi.
+  const tt=RED?0:t;
+  if(!RED){earth.rotation.y+=dt*.105;earth.rotation.x=Math.sin(t*.18)*.025;atmosphere.rotation.y-=dt*.025;}
+  else {earth.rotation.y=0;earth.rotation.x=0;atmosphere.rotation.y=0;}
+  smoke.forEach(o=>{const phase=(tt*.17+o.phase)%1,lift=phase*1.28;o.m.position.set(o.base.x+Math.sin(tt*.75+o.phase*7)*(.09+phase*.28)+o.base.phase*.06,o.base.y+lift,o.base.z+o.spread+phase*.06);const sc=.56+phase*1.15;o.m.scale.setScalar(sc);o.m.material.opacity=(.28*(1-phase))+.025});
+  flow.forEach(o=>{const u=(tt*o.speed+o.offset)%1;o.m.position.copy(o.curve.getPointAt(u));o.m.position.y+=Math.sin(tt*2+o.offset*8)*.025;o.m.material.opacity=.38+.48*(.5+.5*Math.sin(tt*2+o.offset*12))});
+  leaves.forEach(o=>{o.m.position.set(o.x+Math.sin(tt*.45+o.phase)*.22,o.y+Math.sin(tt*o.speed+o.phase)*.23,1.25+Math.cos(tt*.4+o.phase)*.2);o.m.rotation.z=Math.sin(tt*.5+o.phase)*.7});
+  if(!RED)sapling.rotation.z=Math.sin(t*.6)*.035;
+ };
+})();
+
+/* ===== Misi ===== */
+const ST=["Masalah nyata","2. Orientasi: konteks/video pilihan guru + pertanyaan pemantik","Eksplorasi konteks","Konstruksi konsep kimia","Green Case","Green Lab","Analisis ESD","Green Project","Presentasi dan peer review","Asesmen","Refleksi","Rencana tindakan"];
+const SD=["Warnai kain di bagian atas","Kerjakan Mitos/Fakta","Buka 3 kartu bahan atau isi kalkulator jejak hijau","Kerjakan kuis prinsip","Bandingkan alternatif","Atur kondisi di Green Lab","Isi tiga sudut pandang di bagian ESD","Tulis rekomendasi","Salin ringkasan dan minta masukan teman","Cek rubrik mandiri","Tulis refleksi","Centang rencana di bagian Refleksi"];
+function mark(i,v){const k=S.d.indexOf(i);if(v&&k<0)S.d.push(i);if(!v&&k>=0)S.d.splice(k,1);save();steps()}
+function steps(){$('steps').innerHTML='';ST.forEach((t,i)=>{const b=document.createElement('button');b.className='step';const on=S.d.includes(i);b.setAttribute('aria-pressed',on);
+b.innerHTML='<b>'+(i+1)+'</b><span>'+t+'<small>'+SD[i]+'</small></span>';b.onclick=()=>{mark(i,!S.d.includes(i));$('steps').children[i].focus()};$('steps').appendChild(b)});
+$('xpt').textContent=S.d.length+'/12';$('xpb').style.width=S.d.length/12*100+'%';$('bdg').hidden=S.d.length<12}
+steps();
+
+/* ===== Mitos/Fakta ===== */
+const MF=[["Pewarna alami tidak menghasilkan limbah.",0,"Mitos. Sisa ekstrak, air bilasan, dan mordan (jika dipakai) tetap menjadi limbah."],["Ekstraksi dan pewarnaan alami dapat memakai banyak air dan energi pemanasan.",1,"Fakta, bergantung proses. Karena itu volume air dan energi perlu diukur, bukan diasumsikan."],["Tanaman pewarna selalu terbarukan, jadi pengambilannya tak perlu dipikirkan.",0,"Mitos. Terbarukan hanya jika laju panen tidak melebihi pemulihan tanaman, terutama untuk akar."],["Pengetahuan pengrajin bisa menjadi titik awal investigasi ilmiah.",1,"Fakta. Inilah dasar etnokimia: praktik komunitas diuji dan dijelaskan secara kimia."],["Mordan logam seperti tunjung aman dibuang ke tanah karena berasal dari alam.",0,"Mitos. Asal alami tidak menjamin aman. Ion logam dalam air limbah tetap perlu dikelola."],["Ketahanan luntur warna alami tidak bisa diprediksi, jadi tidak perlu diuji.",0,"Mitos. Ketahanan bergantung pada bahan, mordan, dan proses, dan itu bisa diuji dengan percobaan sederhana."],["Pewarna sintetis pasti lebih buruk daripada pewarna alami dalam semua aspek.",0,"Mitos. Keduanya perlu dinilai dengan data: air, energi, limbah, biaya, dan keselamatan. Hasilnya bisa berbeda tergantung proses dan konteks."],["Mengganti satu bahan bisa memperbaiki satu aspek tetapi memperburuk aspek lain.",1,"Fakta. Itulah trade-off. Contoh: mordan yang lebih aman belum tentu lebih murah atau menghasilkan warna yang sama kuat."]];
+let mfd=S.mf.answered,mfs=S.mf.score,mfp=S.mf.picks;
+function answerMF(i,j,restoring=false){const m=MF[i],c=$('mf').children[i],ok=j===m[1],f=c.querySelector('.fb');f.className='fb show '+(ok?'good':'bad');f.textContent=(ok?'Tepat. ':'Belum tepat. ')+m[2];c.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ if(!restoring){if(!(i in mfd)){mfd[i]=1;if(ok)mfs++}mfp[i]=j;S.mf={answered:mfd,picks:mfp,score:mfs};save()}
+ $('mfs').textContent='Skor jawaban pertama: '+mfs+'/'+MF.length;if(Object.keys(mfd).length===MF.length)mark(1,true)}
+MF.forEach((m,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<span class="chip">Pernyataan '+(i+1)+'</span><h3>'+m[0]+'</h3><div class="opts"><button class="alt">Mitos</button><button class="alt">Fakta</button></div><div class="fb" aria-live="polite"></div>';
+c.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>answerMF(i,j));$('mf').appendChild(c);if(mfp[i]!==undefined&&mfp[i]!==null)answerMF(i,+mfp[i],true)});
+if(Object.keys(mfd).length)$('mfs').textContent='Skor jawaban pertama: '+mfs+'/'+MF.length;
+
+/* ===== Kartu flip ===== */
+function flip(host,html,h,cb){const d=document.createElement('div');d.className='fl';d.style.height=h+'px';d.tabIndex=0;d.setAttribute('role','button');d.setAttribute('aria-pressed','false');
+d.innerHTML='<div class="fi"><div class="ff">'+html[0]+'</div><div class="fk">'+html[1]+'</div></div>';
+const t=()=>{const on=d.classList.toggle('on');d.setAttribute('aria-pressed',on);if(cb)cb(on)};
+d.onclick=t;d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();t()}};host.appendChild(d)}
+const BH=[
+["Kunyit","Curcuma longa","#E8B923","Kurkumin (kurkuminoid)","Kuning hingga oranye","Berubah warna menurut pH (kuning di asam-netral, oranye-merah di basa). Ketahanan cahaya dan luntur umumnya dilaporkan lemah, jadi mordan sering dipertanyakan."],
+["Indigo / tarum","Indigofera spp.","#3E56C4","Indigotin","Biru","Pewarna bejana: tidak larut air, direduksi menjadi bentuk leuko yang larut, lalu teroksidasi kembali di udara pada serat. Pereduksi dan kondisi basa pada bejana perlu dikaji dari sisi limbah."],
+["Akar mengkudu","Morinda citrifolia","#C8431B","Antrakuinon","Merah hingga jingga","Biasanya dipakai bersama mordan. Karena akar yang dipanen, tanaman perlu dibiarkan pulih: pertanyaan keberlanjutan yang nyata."],
+["Kayu secang","Caesalpinia sappan","#A8323A","Brazilin (teroksidasi menjadi brazilein)","Merah hingga merah-ungu","Warna dilaporkan bergantung pada pH dan mordan. Cocok untuk eksperimen pembanding dengan kurkumin."],
+["Sumber tanin","Kulit kayu, daun, buah","#7A5A33","Tanin (polifenol)","Krem hingga cokelat","Dapat berperan sebagai mordan nabati. Hipotesis untuk dikaji: bisakah tanin menggantikan mordan logam tanpa menurunkan ketahanan warna?"],
+["Mordan mineral","Tawas, kapur, tunjung","#8A9A8E","Tawas: garam aluminium-kalium (bentuk hidrat bergantung produk) · Kapur: Ca(OH)₂ · Tunjung: umumnya besi(II) sulfat","Mengubah nuansa dan dapat membantu ikatan warna","Membantu zat warna terikat pada serat dan memengaruhi nuansa warna. Ion logam dan sifat basa ikut masuk ke air limbah, jadi perlu dikelola."]];
+BH.forEach((b,i)=>flip($('bk'),['<span class="dot" style="background:'+b[2]+'"></span><h3>'+b[0]+'</h3><small><i>'+b[1]+'</i></small><p style="margin-top:10px;color:var(--mut)">Klik untuk membalik kartu</p>','<b>Pigmen/zat kunci</b><br>'+b[3]+'<br><b>Warna</b>: '+b[4]+'<p style="margin:8px 0 0">'+b[5]+'</p>'],236,on=>{if(on&&!S.fl.includes(i)){S.fl.push(i);save();if(S.fl.length>=3)mark(2,true)}}));
+
+const PR=[
+["Pencegahan limbah","Lebih baik mencegah limbah daripada mengolahnya.","Pakai ulang larutan celup yang masih layak setelah mutu dan keselamatannya diperiksa."],
+["Ekonomi atom","Prinsip ini terutama dipakai untuk menilai reaksi sintesis: berapa banyak atom reaktan masuk ke produk target.","Jangan menyamakan persen pewarna terserap pada kain dengan atom economy; penyerapan lebih tepat dibahas sebagai efisiensi proses dan pencegahan limbah."],
+["Sintesis kurang berbahaya","Rancang metode sintesis agar memakai dan menghasilkan zat dengan bahaya lebih rendah.","Jika ada sintesis bahan/pewarna, bandingkan bahaya reaktan, produk samping, dan kebutuhan pemurnian; untuk ekstraksi, bahas keselamatan pelarut dan proses."],
+["Bahan kimia lebih aman","Rancang bahan kimia agar berfungsi dengan toksisitas serendah mungkin.","Evaluasi data bahaya dan efektivitas zat bantu/mordan; asal tumbuhan atau mineral tidak otomatis berarti aman."],
+["Pelarut dan zat bantu lebih aman","Hindari pelarut berbahaya bila ada pilihan lain yang memadai.","Ekstraksi berbasis air dapat menjadi opsi, tetapi tetap bandingkan kebutuhan air, energi, dan hasil ekstraksi."],
+["Efisiensi energi","Kurangi kebutuhan energi tanpa mengorbankan fungsi dan mutu.","Bandingkan suhu, durasi pemanasan, dan bahan bakar dengan cara ukur yang sama."],
+["Bahan baku terbarukan","Utamakan bahan baku yang bisa pulih dan dipanen secara bertanggung jawab.","Catat bagian tanaman dan laju pemanenan; bahan terbarukan tetap dapat terancam bila dipanen berlebihan."],
+["Kurangi derivatif","Hindari tahap modifikasi dan bahan tambahan yang tidak perlu.","Tinjau kebutuhan tiap tahap, bahan bantu, dan bilasan; jangan menghapus tahap penting tanpa menguji mutu."],
+["Katalisis","Gunakan katalis bila sesuai, bukan reagen stoikiometrik berlebih.","Peran enzim/mikroba dalam proses pewarnaan dapat dijadikan pertanyaan riset, tetapi perlu bukti bahwa prosesnya memang bersifat katalitik."],
+["Desain agar terurai","Rancang produk agar setelah digunakan dapat terurai menjadi zat yang lebih rendah bahayanya.","Jangan langsung mengomposkan sisa ekstrak; cek kontaminasi mordan dan keamanan residu terlebih dahulu."],
+["Analisis real-time","Pantau proses untuk mencegah pencemaran.","Ukur pH dan volume air tiap batch."],
+["Kimia aman cegah kecelakaan","Pilih bahan dan kondisi yang kecil risikonya.","Tungku, larutan kapur basa, dan suhu tinggi butuh alat pelindung dan ventilasi."]];
+PR.forEach((p,i)=>flip($('pk'),['<span class="chip">Prinsip '+(i+1)+'</span><h3>'+p[0]+'</h3><p style="color:var(--mut);margin-top:8px">Klik untuk membalik</p>','<b>Ide inti</b><p style="margin:2px 0 8px">'+p[1]+'</p><b>Contoh penerapan</b><p style="margin:2px 0 0">'+p[2]+'</p>'],190));
+
+/* ===== Kuis ===== */
+const P=["Pencegahan limbah","Pelarut/zat lebih aman","Efisiensi energi","Bahan baku terbarukan","Mudah terurai","Pemantauan langsung","Bahan kimia lebih aman"];
+const Q=[["Ekstraksi memakai air, bukan pelarut organik yang berbahaya.",1],["Menanam ulang pohon pewarna di kebun komunitas agar bahan tidak habis.",3],["Sisa larutan celup disaring dan dipakai ulang untuk celupan berikutnya agar tidak dibuang.",0],["Merebus ekstrak memakai tungku hemat kayu bakar.",2],["Menguji penggantian mordan logam dengan bahan kaya tanin yang terbukti lebih rendah bahayanya.",6],["Ekstraksi dilakukan pada suhu lebih rendah agar hemat bahan bakar.",2],["Air bilasan pertama dipakai kembali untuk mencuci alat sehingga limbah berkurang.",0],["Memakai limbah kulit atau daun yang melimpah, bukan bahan tak terbarukan.",3],["Memilih zat bantu yang telah diuji dapat terurai menjadi produk dengan bahaya rendah setelah digunakan.",4],["Mengukur pH larutan celup tiap batch agar penggunaan air kapur tidak berlebihan.",5]];
+let qd=S.quiz.solved,qf=S.quiz.answered,qs=S.quiz.score,qp=S.quiz.picks;
+function answerQ(i,j,restoring=false){const q=Q[i],c=$('qz').children[i],f=c.querySelector('.fb'),ok=j===q[1];f.className='fb show '+(ok?'good':'bad');f.textContent=ok?'Tepat.':'Belum. Jawaban: '+P[q[1]]+'.';c.querySelectorAll('button').forEach((b,k)=>b.setAttribute('aria-pressed',k===j));
+ if(!restoring){if(!(i in qf)){qf[i]=1;if(ok)qs++}qp[i]=j;if(ok)qd[i]=1;S.quiz={answered:qf,picks:qp,solved:qd,score:qs};save()}
+ $('qzs').textContent='Skor percobaan pertama: '+qs+'/'+Q.length;if(Object.keys(qd).length===Q.length)mark(3,true)}
+Q.forEach((q,i)=>{const c=document.createElement('div');c.className='card';c.innerHTML='<h3>'+q[0]+'</h3><div class="opts">'+P.map(p=>'<button class="alt">'+p+'</button>').join('')+'</div><div class="fb" aria-live="polite"></div>';
+c.querySelectorAll('button').forEach((b,j)=>b.onclick=()=>answerQ(i,j));$('qz').appendChild(c);if(qp[i]!==undefined&&qp[i]!==null)answerQ(i,+qp[i],true)});
+if(Object.keys(qf).length)$('qzs').textContent='Skor percobaan pertama: '+qs+'/'+Q.length;
+
+/* ===== Molekul 3D ===== */
+let MB=null;
+(function(){
+ const A=[['A1',0,0,'C','r'],['A2',-.5,.866,'C','r'],['A3',-1.5,.866,'C','r'],['A4',-2,0,'C','r'],['A5',-1.5,-.866,'C','r'],['A6',-.5,-.866,'C','r'],['OH1',-3,0,'O','o'],['OM1',-2,1.732,'O','m'],['ME1',-2.866,2.232,'C','m'],
+ ['V1',.866,.5,'C','v'],['V2',1.732,0,'C','v'],['K1',2.598,.5,'C','k'],['KO1',2.598,1.5,'O','k'],['M',3.464,0,'C','c'],['K2',4.33,.5,'C','k'],['KO2',4.33,1.5,'O','k'],['V3',5.196,0,'C','v'],['V4',6.062,.5,'C','v']];
+ const Bm={A1:'B1',A2:'B2',A3:'B3',A4:'B4',A5:'B5',A6:'B6',OH1:'OH2',OM1:'OM2',ME1:'ME2'};
+ const all=A.slice();A.slice(0,9).forEach(a=>all.push([Bm[a[0]],6.928-a[1],a[2],a[3],a[4]]));
+ const bd=[['A1','A2',2],['A2','A3',1],['A3','A4',2],['A4','A5',1],['A5','A6',2],['A6','A1',1],['A4','OH1',1],['A3','OM1',1],['OM1','ME1',1],['A1','V1',1],['V1','V2',2],['V2','K1',1],['K1','KO1',2],['K1','M',1],['M','K2',1],['K2','KO2',2],['K2','V3',1],['V3','V4',2],['V4','B1',1],
+ ['B1','B2',2],['B2','B3',1],['B3','B4',2],['B4','B5',1],['B5','B6',2],['B6','B1',1],['B4','OH2',1],['B3','OM2',1],['OM2','ME2',1]];
+ const info={none:"Pilih satu gugus untuk menyorotnya. Lalu tulis hipotesismu di jurnal Green Lab.",
+ konj:"Sistem konjugasi (cincin, ikatan rangkap C=C, dan C=O yang bergantian) memungkinkan penyerapan cahaya tampak. Ini penjelasan umum untuk warna kuning kurkumin. Interpretasi: seberapa besar kontribusi tiap bagian perlu dicek di literatur spektroskopi.",
+ fenol:"Gugus –OH fenolik dapat melepas proton pada suasana basa. Perubahan keadaan protonasi dilaporkan menggeser serapan cahaya sehingga warna menjadi oranye-merah. Rentang pH tepatnya perlu diverifikasi.",
+ metoksi:"Gugus –OCH₃ memengaruhi distribusi elektron pada cincin. Perannya pada warna kurkumin perlu ditelusuri di literatur, jadi anggap ini pertanyaan terbuka.",
+ karbonil:"Unit karbonil (bentuk keto-enol) dilaporkan dapat mengikat ion logam. Hipotesis untuk dikaji: apakah ini berkaitan dengan cara kerja mordan logam, dan apa konsekuensinya pada limbah logam?"};
+ const gs={konj:['r','v','k'],fenol:['o'],metoksi:['m'],karbonil:['k']};
+ const gl=[['none','Semua'],['konj','Sistem konjugasi'],['fenol','Fenol (–OH)'],['metoksi','Metoksi'],['karbonil','Karbonil']];
+ let cur='none';$('mi').textContent=info.none;
+ const P0=mk3($('v3m'),{cam:[0,0,13],fov:40,spin:.006});
+ const draw=()=>{};
+ if(P0){MB=P0;const g=new THREE.Group();P0.g.add(g);
+  const pos={},am=[],bm=[];let cx=0,cy=0;all.forEach(a=>{cx+=a[1];cy+=a[2]});cx/=all.length;cy/=all.length;
+  all.forEach(a=>{pos[a[0]]=new THREE.Vector3(a[1]-cx,a[2]-cy,0);
+   const m=new THREE.Mesh(new THREE.SphereGeometry(a[3]==='O'?.3:.26,24,16),new THREE.MeshPhongMaterial({color:a[3]==='O'?0xe0533a:0x9aa3b8,shininess:70,emissive:0xD9A21B,emissiveIntensity:0}));
+   m.position.copy(pos[a[0]]);g.add(m);am.push({m,tag:a[4]})});
+  const up=new THREE.Vector3(0,1,0);
+  bd.forEach(b=>{const p1=pos[b[0]],p2=pos[b[1]],dir=p2.clone().sub(p1),len=dir.length(),n=dir.clone().normalize();
+   const perp=new THREE.Vector3(-n.y,n.x,0).multiplyScalar(.09),offs=b[2]===2?[perp,perp.clone().negate()]:[new THREE.Vector3()];
+   offs.forEach(o=>{const m=new THREE.Mesh(new THREE.CylinderGeometry(b[2]===2?.045:.07,b[2]===2?.045:.07,len,10),new THREE.MeshPhongMaterial({color:0xcbd2f0,emissive:0xD9A21B,emissiveIntensity:0}));
+    m.position.copy(p1.clone().add(p2).multiplyScalar(.5).add(o));m.quaternion.setFromUnitVectors(up,n);g.add(m);bm.push({m,a:b[0],b:b[1]})})});
+  const tagOf={};all.forEach(a=>tagOf[a[0]]=a[4]);
+  MB.apply=k=>{const set=gs[k]||null,on=t=>!set||set.includes(t);
+   am.forEach(o=>{const y=on(o.tag);o.m.material.transparent=true;o.m.material.opacity=y?1:.18;o.m.material.emissiveIntensity=(set&&y)?.55:0});
+   bm.forEach(o=>{const y=on(tagOf[o.a])&&on(tagOf[o.b]);o.m.material.transparent=true;o.m.material.opacity=y?1:.15;o.m.material.emissiveIntensity=(set&&y)?.55:0})}}
+ gl.forEach(x=>{const b=document.createElement('button');b.className='alt';b.textContent=x[1];b.setAttribute('aria-pressed',x[0]==='none');
+  b.onclick=()=>{cur=x[0];$('mg').querySelectorAll('button').forEach(z=>z.setAttribute('aria-pressed',z===b));$('mi').textContent=info[cur];if(MB&&MB.apply)MB.apply(cur)};$('mg').appendChild(b)});
+})();
+
+/* ===== Green Lab ===== */
+const ph=$('ph'),rin=$('rin'),mor=$('mor'),tmp=$('tmp'),tim=$('tim'),MN=["Tanpa zat bantu","Tawas","Air kapur","Tunjung"];let labd=0,lfin='rgb(240,232,215)',lw='5.0',le='0.0',lq='0.0';
+const MO=[["Tanpa zat bantu: pengikatan dan ketahanan warna dapat berbeda; nilai dengan uji, bukan asumsi.",null,0],["Tawas: dapat mengubah nuansa dan membantu fiksasi pada sistem tertentu. Efek bergantung serat, dosis, pH, dan proses; aluminium tetap harus dipertimbangkan dalam limbah.",[246,205,60],.35],["Air kapur: dapat menaikkan pH sehingga nuansa warna berubah. Perlakuan ini terutama memengaruhi kondisi basa dan tidak selalu berfungsi sebagai mordan.",[205,90,35],.4],["Tunjung/garam besi: dapat menggelapkan warna pada kombinasi tertentu. Jenis garam, dosis, serta ion besi dalam limbah perlu dinilai.",[105,95,45],.55]];
+let LB=null;
+(function(){
+ const o=mk3($('v3l'),{cam:[0,1.1,7.4],look:[0,.5,0],fov:40,spin:.003});if(!o)return;LB=o;
+ o.g.position.y=-.3;o.dip=false;o.p=0;o.T=25;o.tL=new THREE.Color(.91,.72,.14);o.tC=new THREE.Color(.94,.91,.84);
+ const glass=new THREE.Mesh(new THREE.CylinderGeometry(1,.9,2.2,40,1,true),new THREE.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false,shininess:90}));glass.renderOrder=2;o.g.add(glass);
+ const bot=new THREE.Mesh(new THREE.CylinderGeometry(.9,.9,.08,40),new THREE.MeshPhongMaterial({color:0xcfe8ff,transparent:true,opacity:.45}));bot.position.y=-1.14;o.g.add(bot);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(1,.03,8,40),new THREE.MeshPhongMaterial({color:0xe6f3ff}));rim.rotation.x=Math.PI/2;rim.position.y=1.1;o.g.add(rim);
+ const liq=new THREE.Mesh(new THREE.CylinderGeometry(.955,.9,1.5,40),new THREE.MeshPhongMaterial({color:0xE8B923,transparent:true,opacity:.9,shininess:60}));liq.position.y=-.3;liq.renderOrder=1;o.g.add(liq);
+ const sw=new THREE.Group();sw.position.set(0,2.15,0);o.g.add(sw);
+ const c=document.createElement('canvas');c.width=c.height=64;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,64,64);x.strokeStyle='rgba(0,0,0,.18)';for(let i=0;i<64;i+=4){x.beginPath();x.moveTo(i,0);x.lineTo(i,64);x.stroke();x.beginPath();x.moveTo(0,i);x.lineTo(64,i);x.stroke()}
+ const wt=new THREE.CanvasTexture(c);wt.wrapS=wt.wrapT=THREE.RepeatWrapping;wt.repeat.set(6,7);
+ const base=new THREE.Color(.94,.91,.84);
+ const cloth=new THREE.Mesh(new THREE.BoxGeometry(.9,1.1,.04),new THREE.MeshLambertMaterial({color:base.clone(),map:wt}));cloth.position.y=-.55;sw.add(cloth);
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.1,10),new THREE.MeshPhongMaterial({color:0x6b4a2a}));rod.position.y=.55;sw.add(rod);
+ const bar=new THREE.Mesh(new THREE.CylinderGeometry(.03,.03,1.4,10),new THREE.MeshPhongMaterial({color:0x6b4a2a}));bar.rotation.z=Math.PI/2;bar.position.y=0;sw.add(bar);
+ const bb=[];for(let i=0;i<16;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.04+Math.random()*.03,8,8),new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.55}));const a=Math.random()*6.28,r=Math.random()*.6;b.position.set(Math.cos(a)*r,-1+Math.random()*1.4,Math.sin(a)*r);b.visible=false;b.userData.s=.6+Math.random()*.8;o.g.add(b);bb.push(b)}
+ o.upd=(t,dt)=>{
+  sw.position.y+=((o.dip?.95:2.15)-sw.position.y)*Math.min(1,dt*4);
+  if(o.dip&&sw.position.y<1.3)o.p=Math.min(1,o.p+dt/3);
+  liq.material.color.lerp(o.tL,Math.min(1,dt*5));
+  cloth.material.color.copy(base).lerp(o.tC,o.p);
+  sw.rotation.y=(o.dip||RED)?0:Math.sin(t)*.12;
+  const hot=o.T>=60;bb.forEach(b=>{b.visible=hot;if(hot){b.position.y+=(.4+(o.T-60)/80)*dt*b.userData.s;if(b.position.y>.38)b.position.y=-1}})};
+})();
+const MFN=[0,.25,.1,.3];
+function lab(){const v=+ph.value,m=+mor.value,n=+rin.value,T=+tmp.value,t=+tim.value,Y=[232,185,35],R=[200,67,27],mo=MO[m];
+ $('phv').textContent=v.toFixed(1);$('tmv').textContent=T+' °C';$('tiv').textContent=t+' mnt';$('rinv').textContent=n+'×';
+ let c=v<7.5?Y:v>10?R:mixc(Y,R,(v-7.5)/2.5);if(mo[1])c=mixc(c,mo[1],mo[3]);
+ $('phtxt').textContent=v<7.5?'Asam hingga netral: cenderung kuning.':v<=10?'Mulai basa: warna bergeser ke oranye-merah. Apakah warna ini stabil dan tahan cuci?':'Basa kuat: oranye-merah. Pikirkan keamanan dan limbah basa yang dihasilkan.';
+ $('mortxt').textContent=mo[0];
+ const U=Math.max(0,Math.min(1,(.35+MFN[m]+(T-25)/70*.25)*(1-Math.exp(-t/15))));
+ const fin=mixc([240,232,215],c,Math.max(.08,Math.min(1,U*(1-.07*(n-1)))));
+ lw=(2+n*1.5).toFixed(1);le=((T-25)/70*(t/60)*10).toFixed(1);lq=([0,1.5,1.2,2.5][m]+n*.5+(v>10?1.5:0)).toFixed(1);lfin='rgb('+fin+')';
+ $('ix').innerHTML=[['Air',lw,11,'#3E56C4'],['Energi',le,10,'#D9A21B'],['Limbah',lq,7,'#B8431F']].map(x=>'<div class="row" style="grid-template-columns:70px 1fr 40px"><span>'+x[0]+'</span><div class="bar"><i style="width:'+Math.min(100,x[1]/x[2]*100)+'%;background:'+x[3]+'"></i></div><b>'+x[1]+'</b></div>').join('');
+ $('up').textContent='Dugaan daya ikat warna: '+(U<.35?'rendah':U<.65?'sedang':'tinggi')+' (hipotesis). Uji dengan cuci dan gosok sederhana sebelum menyimpulkan.';
+ $('rintxt').textContent='Makin sering dibilas, makin banyak air terpakai dan makin banyak air limbah. Bagaimana keseimbangannya dengan ketahanan warna?';
+ $('cloth').style.background=lfin;
+ if(LB){LB.tL.copy(col(c));LB.tC.copy(col(fin));LB.T=T}
+ if(!labd&&(v!=5||n!=2||m||T!=25||t!=15)){labd=1;mark(5,true)}}
+ph.oninput=rin.oninput=tmp.oninput=tim.oninput=mor.onchange=lab;lab();
+$('dp').onclick=()=>{if(!LB){$('up').textContent='Animasi 3D tidak tersedia, tetapi pratinjau warna 2D tetap mengikuti pengaturanmu.';return}LB.dip=!LB.dip;$('dp').textContent=LB.dip?'Angkat kain':'Celup kain';mark(5,true)};
+$('nw').onclick=()=>{if(LB){LB.dip=false;LB.p=0}$('dp').textContent='Celup kain'};
+function lgr(){$('lgb').innerHTML=S.lg.length?'':'<tr><td colspan="12">Belum ada catatan. Ubah kondisi lalu tekan “Catat percobaan ini”.</td></tr>';
+S.lg.forEach((r,i)=>{const t=document.createElement('tr');t.innerHTML='<td>'+(i+1)+'</td><td>'+r.ph+'</td><td>'+MN[r.m]+'</td><td>'+(r.T!=null?r.T+'°':'-')+'</td><td>'+(r.t!=null?r.t:'-')+'</td><td>'+r.n+'×</td><td>'+r.w+'</td><td>'+(r.e!=null?r.e:'-')+'</td><td>'+(r.q!=null?r.q:'-')+'</td><td><span class="sw2" style="background:'+r.c+'"></span></td><td><input type="text" aria-label="Observasi percobaan '+(i+1)+'" placeholder="Apa yang kamu amati? Apa yang belum diketahui?"></td><td><button class="alt" aria-label="Hapus catatan" style="padding:2px 9px">×</button></td>';
+const inp=t.querySelector('input');inp.value=r.o;inp.oninput=()=>{r.o=inp.value;save()};t.querySelector('button').onclick=()=>{S.lg.splice(i,1);save();lgr()};$('lgb').appendChild(t)})}
+$('lg').onclick=()=>{if(S.lg.length>=12)S.lg.shift();S.lg.push({ph:(+ph.value).toFixed(1),m:+mor.value,T:+tmp.value,t:+tim.value,n:+rin.value,w:lw,e:le,q:lq,c:lfin,o:''});save();lgr();mark(5,true)};lgr();
+
+/* ===== Kalkulator jejak hijau ===== */
+const MFL=[["Massa kain (g)",'kain'],["Pewarna kering (g)",'pew'],["Pewarna terserap serat (%)",'srp'],["Mordan (g)",'mor'],["Air total (L)",'air'],["Kayu bakar (kg)",'kay']];
+function metricError(a){const n=a.map(x=>String(x).trim()===''?NaN:Number(String(x).replace(',','.')));if(n.some(x=>!Number.isFinite(x)))return 'Isi keenam kolom dengan angka yang valid.';if(n[0]<=0)return 'Massa kain harus lebih dari 0 gram.';if(n.some(x=>x<0))return 'Nilai negatif tidak diperbolehkan.';if(n[2]<0||n[2]>100)return 'Persentase pewarna terserap harus 0–100%.';return ''}
+function mcalc(a){const err=metricError(a);if(err)return null;const n=a.map(x=>Number(String(x).replace(',','.'))),k=n[0],p=n[1],s=n[2],m=n[3],w=n[4],y=n[5];const waste=p*(1-s/100)+m;
+ return{air:w/(k/1000),kay:y/(k/1000),ef:waste/k,efw:(waste/1000+w)/(k/1000)}}
+$('mt').innerHTML='<table><thead><tr><th>Data</th><th>Skenario A: praktik saat ini</th><th>Skenario B: usulan perbaikan</th></tr></thead><tbody>'+MFL.map((f,i)=>'<tr><td>'+f[0]+'</td>'+['A','B'].map(s=>'<td><input type="number" min="0" step="any" '+(i===2?'max="100" ':'')+'data-s="'+s+'" data-i="'+i+'" aria-label="'+f[0]+' skenario '+s+'"></td>').join('')+'</tr>').join('')+'</tbody></table>';
+function mrender(){const a=mcalc(S.met.A),b=mcalc(S.met.B),R=[['Air','L/kg kain','air'],['Kayu bakar','kg/kg kain','kay'],['E-factor sederhana','kg sisa/kg kain','ef'],['Rasio limbah + air','kg/kg kain (ilustrasi)','efw']];
+ const ae=metricError(S.met.A),hasB=S.met.B.some(x=>String(x).trim()!==''),be=hasB?metricError(S.met.B):'Skenario B belum diisi.';
+ $('mtstatus').textContent=ae?'Skenario A: '+ae:(hasB&&be?'Skenario A valid. Skenario B belum dihitung: '+be:(!hasB?'Skenario A valid. Isi skenario B untuk membandingkan.':'Skenario A dan B valid; periksa asumsi dan batas sistem sebelum menafsirkan.'));
+ if(!a){$('mo2').innerHTML='<p class="note" style="margin-top:10px">Hasil belum ditampilkan karena data skenario A belum lengkap atau tidak valid.</p>';return}
+ mark(2,true);
+ $('mo2').innerHTML=R.map(r=>{const va=a[r[2]],vb=b?b[r[2]]:null,mx=Math.max(va,vb||0)||1,d=vb!=null&&va>0?((vb-va)/va*100):null;
+  return '<div class="mo"><span><b>'+r[0]+'</b><br><small style="color:var(--mut)">'+r[1]+'</small></span><div>'+va.toFixed(2)+'<div class="bar"><i style="width:'+va/mx*100+'%;background:#3E56C4"></i></div></div><div>'+(vb!=null?vb.toFixed(2)+'<div class="bar"><i style="width:'+vb/mx*100+'%;background:#5B7F2B"></i></div>':'-')+'</div><b>'+(d!=null?(d>0?'+':'')+d.toFixed(0)+'%':'-')+'</b></div>'}).join('')+'<p class="note" style="margin-top:10px">Angka lebih kecil berarti nilai metrik yang dihitung lebih rendah; hal itu belum tentu berarti dampak keseluruhan lebih baik. E-factor sederhana hanya memasukkan sisa pewarna yang tidak terserap dan seluruh mordan (diasumsikan limbah). Rasio yang memasukkan air ditampilkan terpisah dan bukan E-factor baku. Periksa mutu warna, keselamatan, batas sistem, dan ketidakpastian pengukuran.</p>'}
+document.querySelectorAll('#mt input').forEach(e=>{e.value=S.met[e.dataset.s][+e.dataset.i]||'';e.oninput=()=>{S.met[e.dataset.s][+e.dataset.i]=e.value;save();mrender()}});
+$('mex').onclick=()=>{S.met.A=['500','100','40','50','60','3'];S.met.B=['500','100','70','0','35','2'];save();document.querySelectorAll('#mt input').forEach(e=>e.value=S.met[e.dataset.s][+e.dataset.i]);mrender()};
+$('mcl').onclick=()=>{S.met={A:['','','','','',''],B:['','','','','','']};save();document.querySelectorAll('#mt input').forEach(e=>e.value='');mrender()};mrender();
+
+/* ===== Green Case + batang 3D ===== */
+const CR=["Air","Energi","Limbah","Biaya","Budaya"],AL=["Sintetis","Alami tradisional","Alami optimal"],CO=["#3E56C4","#D9A21B","#5B7F2B"];
+let SC=S.sc||AL.map(()=>CR.map(()=>3)),cur=0,cased=0,B3=null;
+function lbl(txt,color){const c=document.createElement('canvas');c.width=256;c.height=64;const x=c.getContext('2d');x.font='700 30px Figtree,sans-serif';x.textAlign='center';x.fillStyle=color;x.shadowColor='#000';x.shadowBlur=6;x.fillText(txt,128,42);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthTest:false}));s.scale.set(1.6,.4,1);return s}
+(function(){const o=mk3($('v3b'),{cam:[0,3.6,7],look:[0,.9,0],fov:42,spin:.003});if(!o)return;B3=o;
+ const fl=new THREE.Mesh(new THREE.BoxGeometry(7.4,.06,3.6),new THREE.MeshLambertMaterial({color:0x2A3680,transparent:true,opacity:.7}));fl.position.y=-.03;o.g.add(fl);
+ o.bars=[];AL.forEach((a,j)=>CR.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.7,1,.7),new THREE.MeshLambertMaterial({color:CO[j],transparent:true,opacity:1}));m.position.set((i-2)*1.4,0,(j-1)*1.05);m.scale.y=.01;m.userData={j,i,cv:.01};o.g.add(m);o.bars.push(m)}));
+ CR.forEach((c,i)=>{const s=lbl(c,'#ffffff');s.position.set((i-2)*1.4,.15,2.1);o.g.add(s)});
+ AL.forEach((a,j)=>{const s=lbl(a,CO[j]==='#3E56C4'?'#9FB0FF':CO[j]);s.scale.set(1.5,.38,1);s.position.set(-4.1,.15,(j-1)*1.05);o.g.add(s)});
+ o.upd=(t,dt)=>{o.bars.forEach(m=>{const tg=SC[m.userData.j][m.userData.i]*.6;m.userData.cv+=(tg-m.userData.cv)*Math.min(1,dt*6);m.scale.y=Math.max(.01,m.userData.cv);m.position.y=m.scale.y/2;m.material.opacity=m.userData.j===cur?1:.5})}})();
+function altT(){$('altT').innerHTML='';AL.forEach((a,i)=>{const b=document.createElement('button');b.className='alt';b.textContent=a;b.setAttribute('aria-pressed',i===cur);b.onclick=()=>{cur=i;altT();sl();rad()};$('altT').appendChild(b)})}
+function sl(){$('sl').innerHTML=CR.map((c,i)=>'<div class="row"><label for="s'+i+'">'+c+'</label><input type="range" id="s'+i+'" min="1" max="5" value="'+SC[cur][i]+'"><b id="v'+i+'">'+SC[cur][i]+'</b></div>').join('');
+CR.forEach((c,i)=>{const e=$('s'+i);e.oninput=()=>{SC[cur][i]=+e.value;S.sc=SC;save();$('v'+i).textContent=e.value;rad();if(!cased){cased=1;mark(4,true)}}})}
+function rad(){let s='';const cx=150,cy=140,r=100,pt=(i,v)=>{const a=-Math.PI/2+i*2*Math.PI/5;return [cx+Math.cos(a)*r*v/5,cy+Math.sin(a)*r*v/5]};
+for(let k=1;k<=5;k++)s+='<polygon points="'+CR.map((_,i)=>pt(i,k)).join(' ')+'" fill="none" stroke="var(--line)"/>';
+CR.forEach((c,i)=>{const [x,y]=pt(i,5.9);s+='<text x="'+x+'" y="'+y+'" text-anchor="middle" font-size="12" fill="var(--mut)">'+c+'</text>'});
+SC.forEach((a,j)=>{s+='<polygon points="'+a.map((v,i)=>pt(i,v)).join(' ')+'" fill="'+CO[j]+'" fill-opacity="'+(j===cur?.35:.12)+'" stroke="'+CO[j]+'" stroke-width="'+(j===cur?3:1.5)+'"/>'});
+$('rad').innerHTML=s;$('leg').innerHTML=AL.map((a,j)=>'<span style="--c:'+CO[j]+'">'+a+' ('+SC[j].reduce((x,y)=>x+y)+'/25)</span>').join('');rk()}
+function rk(){const W=S.wt,tw=W.reduce((a,b)=>a+b),r=AL.map((a,j)=>({a,j,v:SC[j].reduce((s,x,i)=>s+x*W[i],0)/tw})).sort((x,y)=>y.v-x.v);
+$('rk').innerHTML='<b>Peringkat tertimbang (skala 1-5)</b>'+r.map(x=>'<div class="row" style="grid-template-columns:120px 1fr 40px"><span>'+x.a+'</span><div class="bar"><i style="width:'+x.v/5*100+'%;background:'+CO[x.j]+'"></i></div><b>'+x.v.toFixed(1)+'</b></div>').join('')+'<p class="note">'+(r[0].v-r[1].v<.3?'Selisih teratas sangat tipis. Ubah bobot dan lihat apakah urutan berubah: itu tanda keputusanmu sensitif pada asumsi.':'Urutan ini bergantung pada skor dan bobot pilihanmu. Ubah bobot untuk menguji kekuatan kesimpulanmu.')+'</p>'}
+function wtr(){$('wt').innerHTML=CR.map((c,i)=>'<div class="row"><label for="w'+i+'">'+c+'</label><input type="range" id="w'+i+'" min="1" max="3" value="'+S.wt[i]+'"><b id="wv'+i+'">'+S.wt[i]+'</b></div>').join('');CR.forEach((c,i)=>{const e=$('w'+i);e.oninput=()=>{S.wt[i]=+e.value;$('wv'+i).textContent=e.value;save();rk()}})}
+altT();sl();rad();wtr();
+
+/* ===== ESD ===== */
+const EP=[["Lingkungan","Air, energi, limbah, dan panen bahan: apa dampaknya dan bagaimana mengukurnya?"],["Sosial-budaya","Siapa pemegang pengetahuan ini? Bagaimana menghormati dan melibatkan pengrajin?"],["Ekonomi","Apakah pengrajin mampu membeli bahan dan menjual hasilnya dengan harga layak?"]];
+function esr(){const mn=Math.min(...S.es),ix=S.es.indexOf(mn),mx=Math.max(...S.es);
+ $('esr').innerHTML='<b>Keseimbangan tiga pilar</b>'+EP.map((e,i)=>'<div class="row" style="grid-template-columns:110px 1fr 30px"><span>'+e[0]+'</span><div class="bar"><i style="width:'+S.es[i]/5*100+'%"></i></div><b>'+S.es[i]+'</b></div>').join('')+'<p class="note" style="margin-top:8px">'+(mx-mn<=1&&mn>=4?'Ketiga pilar kuat dan seimbang. Pastikan skormu didukung bukti, bukan sekadar optimisme.':'Pilar terlemah: '+EP[ix][0]+' (skor '+mn+'). Memperbaiki pilar ini sering menuntut trade-off. Apa yang kamu korbankan di pilar lain, dan siapa yang menanggungnya?')+'</p>'}
+EP.forEach((e,i)=>{const c=document.createElement('div');c.className='card tl';c.innerHTML='<h3>'+e[0]+'</h3><p style="font-size:.93rem;color:var(--mut)">'+e[1]+'</p><label class="sr" for="e'+i+'">Analisis '+e[0]+'</label><textarea id="e'+i+'" placeholder="Tulis analisismu dengan bukti..."></textarea><div class="row" style="grid-template-columns:70px 1fr 24px;margin-top:10px"><label for="es'+i+'">Skor</label><input type="range" id="es'+i+'" min="1" max="5" value="'+S.es[i]+'"><b id="esv'+i+'">'+S.es[i]+'</b></div>';
+const t=c.querySelector('textarea');t.value=S.esd[i]||'';t.oninput=()=>{S.esd[i]=t.value;save();if([0,1,2].every(k=>(S.esd[k]||'').trim().split(/\s+/).filter(Boolean).length>=8))mark(6,true)};
+const r=c.querySelector('input');r.oninput=()=>{S.es[i]=+r.value;$('esv'+i).textContent=r.value;save();esr()};$('esg').appendChild(c)});esr();
+
+/* ===== Rekomendasi ===== */
+$('alt').innerHTML=AL.map((a,i)=>'<option value="'+i+'">'+a+'</option>').join('');$('alt').value=S.alt;$('alt').onchange=()=>{S.alt=+$('alt').value;save()};
+const KW=[["Konsep kimia",/\b(ph|kurkumin|ekstraksi|mordan|pigmen|indikator|basa|asam|ikatan|kelarutan|serat|konjugasi)\b/i,"Sebut konsep kimianya, misalnya kurkumin, pH, atau mordan."],["Green Chemistry",/(limbah|terbarukan|energi|pelarut|prinsip|lebih aman|efisien)/i,"Hubungkan dengan prinsip green chemistry tertentu."],["Lingkungan",/(lingkungan|air limbah|emisi|ekosistem|panen)/i,"Bahas dampak lingkungan."],["Sosial-ekonomi",/(sosial|ekonomi|biaya|pengrajin|penghasilan|komunitas|harga)/i,"Bahas sisi sosial atau ekonomi."],["Konteks Sasambo",/(lombok|sumbawa|bima|sasambo|tenun|songket|sasak|samawa|mbojo)/i,"Kaitkan dengan konteks Sasambo."],["Bukti/data",/(\d|data|hasil|percobaan|karena|sehingga)/i,"Dukung dengan data atau alasan."]];
+function wc(){const t=$('rt').value,n=t.trim().split(/\s+/).filter(Boolean).length;$('wc').textContent='('+n+' kata)';if(n>=30)mark(7,true);
+$('ind').innerHTML=KW.map(k=>{const y=k[1].test(t);return '<span class="'+(y?'y':'')+'">'+(y?'✓ ':'○ ')+k[0]+'</span>'}).join('');
+const ms=KW.filter(k=>!k[1].test(t));$('hint').textContent=n<5?'Penanda ini hanya pemeriksa kata kunci sederhana, bukan penilaian. Mulailah menulis.':ms.length?'Saran: '+ms[0][2]:'Semua aspek tersentuh. Pastikan tiap klaim punya bukti, bukan sekadar menyebut kata kunci.'}
+$('rt').value=S.rt;wc();$('rt').oninput=()=>{S.rt=$('rt').value;save();wc()};
+const RB=[["Ketepatan konsep kimia",25],["Penerapan Green Chemistry",25],["Analisis keberlanjutan (ESD)",20],["Konteks Sasambo",15],["Argumentasi dan bukti",10],["Kreativitas penyajian",5]];
+function rb(){$('rb').innerHTML='';RB.forEach((r,i)=>{const l=document.createElement('label');l.className='chk';l.innerHTML='<input type="checkbox" '+(S.rb.includes(i)?'checked':'')+'><span>'+r[0]+' ('+r[1]+')</span>';l.firstChild.onchange=e=>{const k=S.rb.indexOf(i);if(e.target.checked&&k<0)S.rb.push(i);if(!e.target.checked&&k>=0)S.rb.splice(k,1);save();$('sc').textContent=S.rb.reduce((a,j)=>a+RB[j][1],0);mark(9,S.rb.length===RB.length)};$('rb').appendChild(l)});
+$('sc').textContent=S.rb.reduce((a,i)=>a+RB[i][1],0)}rb();
+const PRC=["Konsep kimia tepat","Bukti atau data jelas","Ada pertimbangan ESD","Alur dan bahasa jelas"];
+$('prc').innerHTML=PRC.map((a,i)=>'<label class="chk"><input type="checkbox" '+(S.pr.c.includes(i)?'checked':'')+'><span>'+a+'</span></label>').join('');
+$('prc').querySelectorAll('input').forEach((e,i)=>e.onchange=()=>{const k=S.pr.c.indexOf(i);if(e.checked&&k<0)S.pr.c.push(i);if(!e.checked&&k>=0)S.pr.c.splice(k,1);save()});
+$('reviewDone').onclick=()=>{const m=S.prmeta||{},ok=PRC.every((_,i)=>S.pr.c.includes(i))&&String(m.reviewer||'').trim()&&String(m.reviewdate||'').trim()&&String(m.reviewversion||'').trim()&&S.pr.t.trim().length>=20;
+ if(!ok){$('reviewStatus').textContent='Belum lengkap: pastikan 4 dimensi ditinjau, nama/inisial, tanggal, versi, dan saran konkret terisi.';return}
+ mark(8,true);$('reviewStatus').textContent='Peer review ditandai selesai. Simpan bukti review nyata secara terpisah.'};
+if(S.d.includes(8))$('reviewStatus').textContent='Peer review tercatat selesai pada progres tersimpan.';
+$('prt').value=S.pr.t;$('prt').oninput=()=>{S.pr.t=$('prt').value;save()};
+$('rf').value=S.rf;$('rf').oninput=()=>{S.rf=$('rf').value;save();if(S.rf.trim().split(/\s+/).filter(Boolean).length>=15)mark(10,true)};
+const AP=["Menghitung dan mengurangi air bilasan di rumah atau sanggar","Menanyakan asal bahan pewarna dan cara panennya","Mencoba uji mikro-skala pewarna alami bersama guru","Berbagi hasil Green Lab dengan pengrajin atau teman","Memilih produk tenun yang transparan soal proses pewarnaannya"];
+$('ap').innerHTML=AP.map(a=>'<label class="chk"><input type="checkbox"><span>'+a+'</span></label>').join('');
+$('ap').querySelectorAll('input').forEach((e,i)=>{e.checked=S.ap.includes(i);e.onchange=()=>{const k=S.ap.indexOf(i);if(e.checked&&k<0)S.ap.push(i);if(!e.checked&&k>=0)S.ap.splice(k,1);save();mark(11,S.ap.length>0)}});
+function sum(){const m=mcalc(S.met.A),m2=mcalc(S.met.B);return ['GREENLAB Sasambo - Ringkasan','Nama lengkap: '+(ACTIVE_STUDENT?ACTIVE_STUDENT.name:'-'),'Kelas: '+(ACTIVE_STUDENT?ACTIVE_STUDENT.className:'-'),'Semester: '+(ACTIVE_STUDENT?ACTIVE_STUDENT.semester:'-'),'Alternatif yang direkomendasikan: '+AL[S.alt],'Skor (Air/Energi/Limbah/Biaya/Budaya): '+AL.map((a,j)=>a+' '+SC[j].join('/')).join('; '),'Argumen: '+(S.rt||'-'),'ESD Lingkungan ('+S.es[0]+'/5): '+(S.esd[0]||'-'),'ESD Sosial-budaya ('+S.es[1]+'/5): '+(S.esd[1]||'-'),'ESD Ekonomi ('+S.es[2]+'/5): '+(S.esd[2]||'-'),'Percobaan lab tercatat: '+S.lg.length,'Jejak hijau A: '+(m?'air '+m.air.toFixed(1)+' L/kg, E-factor '+m.ef.toFixed(2):'-')+' | B: '+(m2?'air '+m2.air.toFixed(1)+' L/kg, E-factor '+m2.ef.toFixed(2):'-'),'Refleksi: '+(S.rf||'-'),'Peer review: '+S.pr.c.map(i=>PRC[i]).join(', ')+(S.pr.t?' | Saran: '+S.pr.t:'')+' | Penelaah/tanggal/versi: '+((S.prmeta&&S.prmeta.reviewer)||'-')+' / '+((S.prmeta&&S.prmeta.reviewdate)||'-')+' / '+((S.prmeta&&S.prmeta.reviewversion)||'-'),'Rubrik mandiri: '+$('sc').textContent+'/100'].join('\n')}
+$('cpb').onclick=()=>{const tx=sum(),ta=$('sm');ta.hidden=false;ta.value=tx;
+const fb=()=>{ta.select();$('cps').textContent='Salin manual dari kotak di bawah.'};try{navigator.clipboard.writeText(tx).then(()=>{$('cps').textContent='Tersalin.'},fb)}catch(e){fb()}};
+$('dl').onclick=()=>{try{const a=document.createElement('a');const u=URL.createObjectURL(new Blob([sum()],{type:'text/plain;charset=utf-8'}));a.href=u;a.download='GREENLAB-Sasambo-ringkasan.txt';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);$('cps').textContent='Diunduh.'}catch(e){$('cps').textContent='Unduhan diblokir. Gunakan Salin.'}};
+$('pr').onclick=()=>window.print();
+
+/* ===== Metadata peer review (diisi hanya untuk review yang benar-benar terjadi) ===== */
+['reviewer','reviewdate','reviewversion'].forEach((id,i)=>{
+ const el=$(id); if(el){const key=['reviewer','reviewdate','reviewversion'][i];el.value=(S.prmeta&&S.prmeta[key])||'';
+ el.addEventListener('input',()=>{S.prmeta=S.prmeta||{};S.prmeta[key]=el.value;save()})}
+});
+/* ===== Glosarium ===== */
+const GL=[["Etnokimia","Kajian ilmiah tentang pengetahuan dan praktik kimia dalam budaya suatu komunitas, misalnya pewarnaan, fermentasi, dan pengawetan."],["Mordan","Zat bantu yang pada sistem tertentu membantu zat warna berinteraksi/terikat pada serat. Efeknya bergantung pada pewarna, serat, kondisi proses, dan bahan yang digunakan."],["Kurkumin","Pigmen kuning utama pada kunyit. Warnanya berubah menurut pH."],["Indikator pH","Zat yang warnanya bergantung pada pH larutan."],["Pewarna bejana (vat)","Pewarna tak larut air, misalnya indigo. Direduksi menjadi bentuk larut (leuko), lalu teroksidasi kembali pada serat."],["Tanin","Kelompok senyawa polifenol dari tumbuhan. Ekstrak kaya tanin dapat diuji sebagai bio-mordan pada sistem tertentu, tetapi efektivitas dan keamanannya perlu dibuktikan."],["Green Chemistry","Perancangan produk dan proses kimia yang mengurangi atau menghilangkan zat berbahaya, dirumuskan dalam 12 prinsip."],["E-factor","Rasio massa limbah terhadap massa produk. Makin kecil makin baik."],["ESD","Education for Sustainable Development: pendidikan yang memadukan aspek lingkungan, sosial-budaya, dan ekonomi."],["Terbarukan","Sumber yang pulih dalam waktu singkat selama laju pemanenan tidak melebihi laju pemulihannya."],["Ketahanan luntur","Kemampuan warna bertahan terhadap pencucian, gosokan, dan cahaya."],["Serat selulosa dan protein","Kapas berupa selulosa, sutra dan wol berupa protein. Keduanya berinteraksi berbeda dengan zat warna dan mordan."],["Konjugasi","Susunan ikatan rangkap dan tunggal bergantian yang membuat elektron terdelokalisasi dan memengaruhi serapan cahaya."],["Khelasi","Pengikatan ion logam oleh satu molekul pada lebih dari satu titik."]];
+function gl(q){q=(q||'').toLowerCase();const r=GL.filter(g=>(g[0]+' '+g[1]).toLowerCase().includes(q));$('gl').innerHTML=r.length?r.map(g=>'<div class="card"><h3>'+g[0]+'</h3><p style="margin:0;font-size:.93rem;color:var(--mut)">'+g[1]+'</p></div>').join(''):'<p class="note">Istilah tidak ditemukan.</p>'}
+gl('');$('gq').oninput=()=>gl($('gq').value);
+
+/* ===== Kanvas tenun 2D + kain 3D ===== */
+const cv=$('cv'),g=cv.getContext('2d'),N=40,M=12,cw=cv.width/N,ch=cv.height/M;let dye='#D9A21B',cells=S.cells||{},big=false,hist=[],down=false,kx=0,ky=0;
+function draw(){g.fillStyle='#141C45';g.fillRect(0,0,cv.width,cv.height);for(let y=0;y<M;y++)for(let x=0;x<N;x++){const px=x*cw,py=y*ch,on=cells[x+','+y],d=(x+y)%2===0;
+g.fillStyle=on||(d?'#2A3680':'#1B245C');g.beginPath();g.moveTo(px+cw/2,py+2);g.lineTo(px+cw-2,py+ch/2);g.lineTo(px+cw/2,py+ch-2);g.lineTo(px+2,py+ch/2);g.closePath();g.fill()}
+if(document.activeElement===cv){g.strokeStyle='#FFFFFF';g.lineWidth=5;g.strokeRect(kx*cw+2,ky*ch+2,cw-4,ch-4)}
+$('kp').textContent='Kain terwarnai: '+Math.round(Object.keys(cells).length/(N*M)*100)+'%';texDirty=true}
+function paint(e){const r=cv.getBoundingClientRect(),x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*M),R=big?2:1;
+for(let a=-R;a<=R;a++)for(let b=-R;b<=R;b++){const X=x+a,Y=y+b;if(Math.abs(a)+Math.abs(b)<=R&&X>=0&&X<N&&Y>=0&&Y<M){if(dye)cells[X+','+Y]=dye;else delete cells[X+','+Y]}}draw()}
+function snap(){hist.push(JSON.stringify(cells));if(hist.length>20)hist.shift()}
+function keep(){S.cells=cells;save();draw();if(Object.keys(cells).length>=20)mark(0,true)}
+cv.onpointerdown=e=>{down=true;snap();paint(e)};cv.onpointermove=e=>{if(down)paint(e)};addEventListener('pointerup',()=>{if(down){down=false;keep()}});
+cv.addEventListener('keydown',e=>{let moved=true;if(e.key==='ArrowLeft')kx=Math.max(0,kx-1);else if(e.key==='ArrowRight')kx=Math.min(N-1,kx+1);else if(e.key==='ArrowUp')ky=Math.max(0,ky-1);else if(e.key==='ArrowDown')ky=Math.min(M-1,ky+1);else if(e.key===' '||e.key==='Enter'){snap();if(dye)cells[kx+','+ky]=dye;else delete cells[kx+','+ky];keep()}else moved=false;if(moved){e.preventDefault();draw()}});cv.addEventListener('focus',draw);cv.addEventListener('blur',draw);
+document.querySelectorAll('.dyes button').forEach(b=>b.onclick=()=>{dye=b.dataset.c;document.querySelectorAll('.dyes button').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('bs').onclick=()=>{big=!big;$('bs').textContent='Kuas: '+(big?'besar':'kecil')};
+$('un').onclick=()=>{if(hist.length){cells=JSON.parse(hist.pop());keep()}};
+$('cl').onclick=()=>{snap();cells={};keep()};
+$('mo').onclick=()=>{snap();const PL=['#D9A21B','#3E56C4','#7FA63A','#C8431B'];cells={};for(let y=0;y<M;y++)for(let x=0;x<N;x++)if(Math.abs(x%8-4)+Math.abs(y%6-3)<=2)cells[x+','+y]=PL[(Math.floor(x/8)+Math.floor(y/6))%4];keep()};draw();
+(function(){const o=mk3($('v3c'),{cam:[0,0,4.6],look:[0,.1,0],fov:42,lim:.9});if(!o)return;
+ const tc=document.createElement('canvas');tc.width=1000;tc.height=300;const tg=tc.getContext('2d'),tex=new THREE.CanvasTexture(tc);
+ const geo=new THREE.PlaneGeometry(4,1.2,48,16),pos=geo.attributes.position,ox=[],oy=[];for(let i=0;i<pos.count;i++){ox.push(pos.getX(i));oy.push(pos.getY(i))}
+ const m=new THREE.Mesh(geo,new THREE.MeshLambertMaterial({map:tex,side:THREE.DoubleSide}));m.position.y=-.05;o.g.add(m);
+ const rod=new THREE.Mesh(new THREE.CylinderGeometry(.04,.04,4.4,12),new THREE.MeshPhongMaterial({color:0x8a6a3a}));rod.rotation.z=Math.PI/2;rod.position.y=.57;o.g.add(rod);
+ o.upd=(t)=>{if(texDirty){tg.drawImage(cv,0,0,1000,300);tg.fillStyle='rgba(0,0,0,.12)';for(let x=0;x<1000;x+=5)tg.fillRect(x,0,1,300);tg.fillStyle='rgba(255,255,255,.07)';for(let y=0;y<300;y+=5)tg.fillRect(0,y,1000,1);tex.needsUpdate=true;texDirty=false}
+  const amp=RED?0:.09;for(let i=0;i<pos.count;i++){const f=(.6-oy[i])/1.2;pos.setZ(i,Math.sin(ox[i]*2.2+t*1.4+oy[i]*1.5)*amp*(.1+f))}
+  pos.needsUpdate=true;geo.computeVertexNormals()}})();
+
+/* ===== Tema, tilt, nav, reset ===== */
+const root=document.documentElement;function setTh(t){root.setAttribute('data-theme',t);S.th=t;save()}
+setTh(S.th||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'));$('th').onclick=()=>setTh(root.getAttribute('data-theme')==='dark'?'light':'dark');
+document.querySelectorAll('.tl').forEach(c=>{c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||RED)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform='perspective(800px) rotateX('+(-y*5).toFixed(2)+'deg) rotateY('+(x*6).toFixed(2)+'deg)'});c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+const links=[...document.querySelectorAll('nav a')];const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});document.querySelectorAll('section[id]').forEach(x=>io.observe(x));
+$('backup').onclick=()=>{const data={format:'GREENLAB-Sasambo-backup',version:2,exportedAt:new Date().toISOString(),student:ACTIVE_STUDENT?{name:ACTIVE_STUDENT.name,className:ACTIVE_STUDENT.className,semester:ACTIVE_STUDENT.semester}:null,state:S};const u=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='GREENLAB-Sasambo-cadangan.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);$('saveStatus').textContent='Cadangan JSON diunduh. Simpan file dengan aman.'};
+$('importBackup').onclick=()=> $('importFile').click();
+$('importFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];if(!f)return;if(f.size>2*1024*1024){$('saveStatus').textContent='File terlalu besar; ukuran cadangan maksimal 2 MB.';e.target.value='';return}try{const parsed=JSON.parse(await f.text());if(parsed.format!=='GREENLAB-Sasambo-backup'||!parsed.state||typeof parsed.state!=='object')throw new Error('Format cadangan tidak dikenali.');if(parsed.student&&studentStorageKey(parsed.student)!==STATE_KEY)throw new Error('Cadangan ini terdaftar atas identitas siswa lain. Masuk dengan identitas yang sesuai untuk mengimpornya.');if(!confirm('Impor akan mengganti progres yang saat ini tersimpan untuk identitas siswa ini. Lanjutkan?')){e.target.value='';return}S=cleanState(parsed.state);if(!save())throw new Error('Penyimpanan lokal tidak tersedia.');location.reload()}catch(err){$('saveStatus').textContent='Impor gagal: '+(err.message||'file tidak valid.');e.target.value=''}};
+$('rs').onclick=()=>{const b=$('rs');if(b.dataset.s){try{localStorage.removeItem(STATE_KEY)}catch(e){}location.reload()}else{b.dataset.s=1;b.textContent='Klik lagi untuk menghapus semua data';setTimeout(()=>{delete b.dataset.s;b.textContent='Reset semua progres'},4000)}};
+
+/* ===== Login/identitas siswa ===== */
+if(ACTIVE_STUDENT){
+ const label=$('studentLabel');if(label)label.textContent=ACTIVE_STUDENT.name+' · '+ACTIVE_STUDENT.className+' · Sem. '+ACTIVE_STUDENT.semester;
+ document.title='GREENLAB Sasambo | '+ACTIVE_STUDENT.name;
+}
+$('studentLoginForm').addEventListener('submit',e=>{
+ e.preventDefault();const name=$('loginFullName').value.trim().replace(/\s+/g,' '),className=$('loginClass').value.trim().replace(/\s+/g,' '),semester=$('loginSemester').value,err=$('loginError');
+ err.textContent='';
+ if(name.length<3){err.textContent='Masukkan nama lengkap minimal 3 karakter.';$('loginFullName').focus();return}
+ if(!className){err.textContent='Masukkan kelas, misalnya XI IPA 2.';$('loginClass').focus();return}
+ if(!['1','2','3','4','5','6'].includes(semester)){err.textContent='Pilih semester terlebih dahulu.';$('loginSemester').focus();return}
+ try{sessionStorage.setItem(SESSION_PROFILE_KEY,JSON.stringify({name,className,semester}));location.reload()}
+ catch(ex){err.textContent='Sesi tidak dapat disimpan oleh peramban. Aktifkan penyimpanan situs atau coba peramban lain.'}
+});
+$('changeStudent').addEventListener('click',()=>{if(confirm('Ganti identitas siswa? Progres saat ini tetap tersimpan untuk identitas ini.')){try{sessionStorage.removeItem(SESSION_PROFILE_KEY)}catch(e){}location.reload()}});
+</script></body></html>
